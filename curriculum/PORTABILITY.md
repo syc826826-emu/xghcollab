@@ -10,14 +10,14 @@ account, in whatever folder you cloned it into. Five rules keep that true.
 `curriculum/scripts/env.sh` asks `gh` who you are and derives everything else
 from the answer:
 
-| Variable | Meaning | Default |
-|---|---|---|
-| `GITHUB_USER` | your GitHub account | detected from the active `gh` session |
-| `ORG_LOGIN` | the organization the current tier targets | `${GITHUB_USER:0:32}-emu` |
-| `TEACHME` | the teammate simulator account | `${GITHUB_USER:0:32}-mate` |
-| `REHEARSAL_ORG` | the throwaway rehearsal organization | `${GITHUB_USER:0:29}-rehearsal` |
-| `REPO_SLUG` | the repository the labs target | `${ORG_LOGIN}/xghcollab` |
-| `XGH_TIER` | which environment is targeted | `learner` (also `build`, `rehearsal`) |
+| Variable        | Meaning                                   | Default                               |
+| --------------- | ----------------------------------------- | ------------------------------------- |
+| `GITHUB_USER`   | your GitHub account                       | detected from the active `gh` session |
+| `ORG_LOGIN`     | the organization the current tier targets | `${GITHUB_USER:0:32}-emu`             |
+| `TEACHME`       | the teammate simulator account            | `${GITHUB_USER:0:32}-mate`            |
+| `REHEARSAL_ORG` | the throwaway rehearsal organization      | `${GITHUB_USER:0:29}-rehearsal`       |
+| `REPO_SLUG`     | the repository the labs target            | `${ORG_LOGIN}/xghcollab`              |
+| `XGH_TIER`      | which environment is targeted             | `learner` (also `build`, `rehearsal`) |
 
 **Why the names are derived rather than fixed.** GitHub organization logins and
 usernames share a single global namespace. If this curriculum hard-coded
@@ -50,11 +50,11 @@ GH_TOKEN="$(gh auth token --user "$TEACHME")" gh pr review <n> --approve --repo 
 repository; every other name is derived from those two, so one switch retargets
 the whole kit:
 
-| Tier | Targets |
-|---|---|
-| `learner` (default) | the emulated organization you create in Lab 00 |
-| `build` | this repository, wherever you cloned it |
-| `rehearsal` | the throwaway organization the labs are rehearsed in |
+| Tier                | Targets                                              |
+| ------------------- | ---------------------------------------------------- |
+| `learner` (default) | the emulated organization you create in Lab 00       |
+| `build`             | this repository, wherever you cloned it              |
+| `rehearsal`         | the throwaway organization the labs are rehearsed in |
 
 ```bash
 XGH_TIER=rehearsal bash curriculum/labs/verify-all.sh
@@ -81,10 +81,10 @@ A file committed to the repository cannot read a shell variable. Every such file
 carries a `{{ORG_LOGIN}}` placeholder instead of a literal, and the value is
 substituted once:
 
-| File | Written by | Placeholder substituted |
-|---|---|---|
+| File                                | Written by         | Placeholder substituted                 |
+| ----------------------------------- | ------------------ | --------------------------------------- |
 | `.github/ISSUE_TEMPLATE/config.yml` | the kit (Task 2.2) | `curriculum/setup.md` §6, during Lab 00 |
-| `.github/CODEOWNERS` | you, in Lab 07 | you, when you write the file |
+| `.github/CODEOWNERS`                | you, in Lab 07     | you, when you write the file            |
 
 If you add a file that must name the organization, give it the same
 placeholder — never a literal login.
