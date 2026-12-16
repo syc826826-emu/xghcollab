@@ -25,7 +25,7 @@ happen, and without tearing down governance for everyone else.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Predict first
@@ -110,7 +110,7 @@ hotfix mechanism. Note that the API surface for it is present in the CLI;
 Check your work:
 
 ```bash
-bash curriculum/labs/09-hotfix-path/verify.sh
+bash labs/09-hotfix-path/verify.sh
 ```
 
 ## What this solves

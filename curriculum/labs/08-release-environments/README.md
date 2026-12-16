@@ -23,7 +23,7 @@ must never ship without a human saying yes.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Write `.github/workflows/release.yml`
@@ -171,7 +171,7 @@ follows. End it with:
 Check your work:
 
 ```bash
-bash curriculum/labs/08-release-environments/verify.sh
+bash labs/08-release-environments/verify.sh
 ```
 
 ## What this solves

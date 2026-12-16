@@ -8,14 +8,14 @@ source "${SCRIPT_DIR}/../../scripts/env.sh" || exit 1
 api() { gh api "$@" 2>/dev/null; }
 
 # 1. The audit script runs
-if bash curriculum/scripts/audit-trail.sh >/dev/null 2>&1; then
-  ok "curriculum/scripts/audit-trail.sh runs"
+if bash scripts/audit-trail.sh >/dev/null 2>&1; then
+  ok "scripts/audit-trail.sh runs"
 else
-  bad "curriculum/scripts/audit-trail.sh runs" "exit 0" "non-zero exit"
+  bad "scripts/audit-trail.sh runs" "exit 0" "non-zero exit"
 fi
 
 # 2. Its output mentions the governance artifacts
-audit_out="$(bash curriculum/scripts/audit-trail.sh 2>/dev/null || true)"
+audit_out="$(bash scripts/audit-trail.sh 2>/dev/null || true)"
 check_contains "the audit trail lists rulesets in force" "Rulesets in force" "$audit_out"
 check_contains "the audit trail lists deployments" "Deployments" "$audit_out"
 # "Rulesets in force" and "Deployments" are the seeded script's own section
@@ -39,10 +39,10 @@ for p in docs/adr/ADR-0002-release-governance.md docs/runbooks/offboarding.md do
 done
 
 # 4. Every doc has a provenance footer
-if bash curriculum/scripts/check-docs.sh >/dev/null 2>&1; then
+if bash scripts/check-docs.sh >/dev/null 2>&1; then
   ok "every file under docs/ has a valid provenance footer"
 else
-  bad "every file under docs/ has a valid provenance footer" "0 problems" "$(bash curriculum/scripts/check-docs.sh 2>&1 | tail -1)"
+  bad "every file under docs/ has a valid provenance footer" "0 problems" "$(bash scripts/check-docs.sh 2>&1 | tail -1)"
 fi
 
 # 5. The teammate is back in the organization (removed then re-invited)

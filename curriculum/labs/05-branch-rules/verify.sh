@@ -61,10 +61,10 @@ restrictions="$(api "repos/${REPO_SLUG}/branches/main/protection" --jq '.restric
 check_contains "branch protection restricts pushes to ${TEAM_PLATFORM}" "$TEAM_PLATFORM" "$restrictions"
 
 # The policy-as-code script exists
-if [ -f "curriculum/scripts/apply-rulesets.sh" ]; then
-  ok "curriculum/scripts/apply-rulesets.sh exists"
+if [ -f "scripts/apply-rulesets.sh" ]; then
+  ok "scripts/apply-rulesets.sh exists"
 else
-  bad "curriculum/scripts/apply-rulesets.sh exists" "the file" "(missing)"
+  bad "scripts/apply-rulesets.sh exists" "the file" "(missing)"
 fi
 
 # The runbook exists with a footer

@@ -3,8 +3,8 @@
 # Single source of truth for which GitHub environment the labs target.
 #
 # Override any value by exporting it before running a lab, e.g.
-#   REPO_SLUG=my-org/xghcollab bash curriculum/labs/05-branch-rules/verify.sh
-#   XGH_TIER=rehearsal    bash curriculum/labs/verify-all.sh
+#   REPO_SLUG=my-org/xghcollab bash labs/05-branch-rules/verify.sh
+#   XGH_TIER=rehearsal    bash labs/verify-all.sh
 #
 # Nothing here is tied to one person or one machine. Your GitHub identity is
 # resolved at run time, and the organization and teammate names are namespaced

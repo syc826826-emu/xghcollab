@@ -22,14 +22,14 @@ without someone from the core team looking at it.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Write `.github/CODEOWNERS`
 
 A team handle must name your organization literally — a file committed to git
 cannot read a shell variable — so substitute `{{ORG_LOGIN}}` with your
-organization's login (`$ORG_LOGIN` from `curriculum/scripts/env.sh`):
+organization's login (`$ORG_LOGIN` from `scripts/env.sh`):
 
 ```
 # Default owner for everything in this repository.
@@ -42,7 +42,8 @@ organization's login (`$ORG_LOGIN` from `curriculum/scripts/env.sh`):
 /docs/runbooks/                @{{ORG_LOGIN}}/team-platform
 
 # The training overlay.
-/curriculum/                   @{{ORG_LOGIN}}/team-web
+/labs/                         @{{ORG_LOGIN}}/team-web
+/scripts/                      @{{ORG_LOGIN}}/team-web
 ```
 
 For example:
@@ -117,7 +118,7 @@ exception, and why the "not the author" rule exists. End it with:
 Check your work:
 
 ```bash
-bash curriculum/labs/07-ownership-codeowners/verify.sh
+bash labs/07-ownership-codeowners/verify.sh
 ```
 
 ## What this solves

@@ -5,9 +5,9 @@
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 DOCS_DIR="${REPO_ROOT}/docs"
-LABS_DIR="${REPO_ROOT}/curriculum/labs"
+LABS_DIR="${REPO_ROOT}/labs"
 
 fail=0
 checked=0

@@ -25,7 +25,7 @@ the build. Make that impossible.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Write and apply the ruleset as code
@@ -175,7 +175,7 @@ gh api --method POST "orgs/$ORG/rulesets" --input .github/rulesets/main.json
 Read the refusal. Org-wide rulesets are a Team/Enterprise feature. Then
 demonstrate the pattern the Enterprise feature automates: one ruleset JSON,
 applied to every repository by a script. Write
-`curriculum/scripts/apply-rulesets.sh` that takes a ruleset file and a list of
+`scripts/apply-rulesets.sh` that takes a ruleset file and a list of
 repositories and applies it to each.
 
 ### 7. Contrast with branch protection
@@ -205,14 +205,14 @@ pull request so they are subject to the very rules they describe.
 - The default-branch ruleset has a `pull_request` rule, a
   `required_status_checks` rule and a `commit_message_pattern` rule.
 - Branch protection restricts pushes to `team-platform`.
-- `curriculum/scripts/apply-rulesets.sh` exists.
+- `scripts/apply-rulesets.sh` exists.
 - `docs/runbooks/branch-policy.md` exists with a
   `<!-- produced-by: Lab 05 — branch-rules -->` footer.
 
 Check your work:
 
 ```bash
-bash curriculum/labs/05-branch-rules/verify.sh
+bash labs/05-branch-rules/verify.sh
 ```
 
 ## What this solves

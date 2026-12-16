@@ -12,7 +12,7 @@ to production?_ No spreadsheets. No Slack archaeology. You have an afternoon.
 ## What you will practise
 
 - Reconstructing requirement → code → review → approval → deployment from the
-  API with `curriculum/scripts/audit-trail.sh`.
+  API with `scripts/audit-trail.sh`.
 - Answering an auditor's questions with data, not recollection.
 - The **offboarding drill** — the manual stand-in for Enterprise Managed Users.
 - The doc provenance audit: every `docs/` file names the lab that produced it.
@@ -24,12 +24,12 @@ to production?_ No spreadsheets. No Slack archaeology. You have an afternoon.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Extend the audit script
 
-Extend `curriculum/scripts/audit-trail.sh` (seeded in the kit) so it answers
+Extend `scripts/audit-trail.sh` (seeded in the kit) so it answers
 the audit questions from the API:
 
 - Which PRs touched `src/domain/` in the last 90 days, and who approved each?
@@ -102,7 +102,7 @@ a real and common incident. End it with:
 Run:
 
 ```bash
-bash curriculum/scripts/check-docs.sh
+bash scripts/check-docs.sh
 ```
 
 Every file under `docs/` must carry a `<!-- produced-by: Lab NN — ... -->`
@@ -121,19 +121,19 @@ with:
 
 ## Success criteria
 
-- `curriculum/scripts/audit-trail.sh` runs and its output contains the Lab 01
+- `scripts/audit-trail.sh` runs and its output contains the Lab 01
   PR and at least one bypass.
 - `docs/adr/ADR-0002-release-governance.md`, `docs/runbooks/offboarding.md` and
   `docs/runbooks/governance-summary.md` exist with the
   `<!-- produced-by: Lab 12 — governance-drill -->` footer.
-- `bash curriculum/scripts/check-docs.sh` reports zero problems.
+- `bash scripts/check-docs.sh` reports zero problems.
 - The teammate was removed from the organization and its teams, the access was
   proved gone, and then they were re-invited.
 
 Check your work:
 
 ```bash
-bash curriculum/labs/12-governance-drill/verify.sh
+bash labs/12-governance-drill/verify.sh
 ```
 
 ## What this solves

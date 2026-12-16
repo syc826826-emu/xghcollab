@@ -22,7 +22,7 @@ Pick it up.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Open an issue from the template
@@ -138,7 +138,7 @@ gh pr merge --repo "$REPO_SLUG" --merge
 Check your work:
 
 ```bash
-bash curriculum/labs/01-issue-to-pr/verify.sh
+bash labs/01-issue-to-pr/verify.sh
 ```
 
 ## What this solves

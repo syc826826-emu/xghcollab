@@ -23,7 +23,7 @@ fixed name could only ever belong to one person.
 Source the environment file to resolve them:
 
 ```bash
-source curriculum/scripts/env.sh || echo "env.sh failed - fix the error it printed before continuing"
+source scripts/env.sh || echo "env.sh failed - fix the error it printed before continuing"
 ```
 
 It sets these, and you can override any of them by exporting first:
@@ -62,7 +62,7 @@ Expected: your own handle, then two names derived from it — for example
 
 > If you **forked** this repository, `GITHUB_USER` is _your_ handle, not the
 > original author's — a fork does not carry the author's identity with it.
-> Run `source curriculum/scripts/env.sh` again in every new terminal you use
+> Run `source scripts/env.sh` again in every new terminal you use
 > for the labs.
 
 ### 0.1 Fix the git transport (do this first)
@@ -98,11 +98,11 @@ If `pnpm` is missing: `corepack enable && corepack prepare pnpm@10 --activate`.
 
 **On Windows, every script in this curriculum is Bash.** Run them in the Git
 Bash that ships with Git for Windows — not in PowerShell or Command Prompt.
-Always invoke one as `bash curriculum/scripts/probe-capabilities.sh`; do not
+Always invoke one as `bash scripts/probe-capabilities.sh`; do not
 rely on the executable bit, which git does not record on Windows, so
 `./script.sh` works for one person and fails for the next. The full toolchain,
 with a Windows install command for every entry, is in
-`curriculum/toolchain.md`.
+`toolchain.md`.
 
 ### 0.3 Give `gh` the scopes the labs need
 
@@ -435,12 +435,12 @@ git commit -m "chore: personalise issue template links for this environment"
 ## 7. Probe what is actually available
 
 ```bash
-bash curriculum/scripts/probe-capabilities.sh
+bash scripts/probe-capabilities.sh
 ```
 
 Read the table. This is the _real_ plan matrix for your environment — not
 what a blog post says. Write it down; Lab 12 turns it into
-`curriculum/enterprise-mapping.md`.
+`enterprise-mapping.md`.
 
 ---
 
@@ -458,12 +458,12 @@ Free tier: 120 core hours per month on a personal account.
 ## 9. Done — check your work
 
 ```bash
-bash curriculum/labs/00-setup/verify.sh
+bash labs/00-setup/verify.sh
 ```
 
 All assertions must pass before you start Lab 01.
 
 From here on, every command in this curriculum reads its target from
-`env.sh`. If you open a new terminal, run `source curriculum/scripts/env.sh`
+`env.sh`. If you open a new terminal, run `source scripts/env.sh`
 again before running a lab — and if it prints an error, fix that first. Every
 lab reads the organization and repository names from it.

@@ -23,7 +23,7 @@ now?
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Search before you build
@@ -121,7 +121,7 @@ in one organization.
 Check your work:
 
 ```bash
-bash curriculum/labs/10-innersource-reuse/verify.sh
+bash labs/10-innersource-reuse/verify.sh
 ```
 
 ## What this solves

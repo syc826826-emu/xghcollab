@@ -6,7 +6,7 @@ Every tool the curriculum uses, with an install command for Windows and for
 macOS/Linux, the lab that needs it, and a fallback for when it cannot be
 installed.
 
-**The shell is part of the toolchain.** Every `curriculum/scripts/*.sh` file
+**The shell is part of the toolchain.** Every `scripts/*.sh` file
 and every lab's `verify.sh` is a Bash 4 script and runs under the Git Bash that
 ships with Git for Windows. Always invoke one as `bash path/to/script.sh` — do
 not rely on the executable bit, which git does not record on Windows, so

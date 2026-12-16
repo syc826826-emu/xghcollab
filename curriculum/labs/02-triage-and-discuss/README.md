@@ -22,7 +22,7 @@ thread that is not a task.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 0. Seed the support queue
@@ -69,7 +69,7 @@ lab adds issues of its own.
 
 ### 1. Discussion first
 
-Discussions were already enabled in Lab 00 (`curriculum/setup.md` §5) — confirm
+Discussions were already enabled in Lab 00 (`setup.md` §5) — confirm
 it, and enable it if it says `false`:
 
 ```bash
@@ -158,7 +158,7 @@ git push origin main
 Check your work:
 
 ```bash
-bash curriculum/labs/02-triage-and-discuss/verify.sh
+bash labs/02-triage-and-discuss/verify.sh
 ```
 
 ## What this solves

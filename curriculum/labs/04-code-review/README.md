@@ -22,7 +22,7 @@ properly — then take the other seat and review theirs.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Open a follow-up pull request
@@ -145,7 +145,7 @@ from your working tree.
 Check your work:
 
 ```bash
-bash curriculum/labs/04-code-review/verify.sh
+bash labs/04-code-review/verify.sh
 ```
 
 ## What this solves

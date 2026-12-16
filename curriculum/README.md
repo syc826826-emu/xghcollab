@@ -6,9 +6,10 @@ Twelve labs that teach enterprise GitHub collaboration by performing it, plus
 a `00-setup` onboarding unit that provisions the environment. Roughly ten to
 twelve hours in total, about an hour per lab.
 
-> **This directory is a training overlay.** A real enterprise repository would
-> not contain it. Delete this directory before your repository goes to
-> production — that sentence is itself one of the lessons.
+> **The training material is an overlay.** A real enterprise repository would
+> not contain the labs, hints, setup runbook or specs — delete those before
+> your repository goes to production. That sentence is itself one of the
+> lessons.
 
 ## How to use it
 
@@ -34,7 +35,7 @@ twelve hours in total, about an hour per lab.
 | [09](labs/09-hotfix-path/)           | The hotfix path                 | `docs/runbooks/hotfix.md`, `docs/runbooks/rollback.md`                                        |
 | [10](labs/10-innersource-reuse/)     | InnerSource: reuse across teams | A cross-repo PR, a shared package                                                             |
 | [11](labs/11-supply-chain-security/) | Supply chain and secrets        | CodeQL, Dependabot, a blocked secret push                                                     |
-| [12](labs/12-governance-drill/)      | Governance and the audit trail  | `curriculum/scripts/audit-trail.sh`, an offboarding drill                                     |
+| [12](labs/12-governance-drill/)      | Governance and the audit trail  | `scripts/audit-trail.sh`, an offboarding drill                                                |
 
 ## The three ideas everything serves
 
@@ -52,12 +53,14 @@ twelve hours in total, about an hour per lab.
 - [`feature-glossary.md`](feature-glossary.md) — the breadth of GitHub's collaboration features
 - [`toolchain.md`](toolchain.md) — the tools, and which lab uses each
 - [`specs/`](specs/) — the design spec this curriculum was built from
+- [`plans/`](plans/) — the implementation plan
+- [`ORDERS-API.md`](ORDERS-API.md) — the product README for `orders-api`
 
 ## Where to look when you are stuck
 
 - Each lab has a `hints.md` with three escalating levels of nudge. Read one
   level, try again, read the next.
-- `curriculum/labs/verify-all.sh` runs every verification script in order and
+- `labs/verify-all.sh` runs every verification script in order and
   lists the labs that failed.
-- `curriculum/scripts/reset.sh` returns the environment to a clean slate if
+- `scripts/reset.sh` returns the environment to a clean slate if
   you want to restart a lab.

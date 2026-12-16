@@ -2,7 +2,8 @@
 
 Everything in this directory is an artifact **produced by doing the work** on
 `orders-api`. If a document explains an exercise or the GitHub platform, it
-belongs in `curriculum/` instead.
+belongs in the training overlay instead — the root-level `setup.md`, `labs/`
+or `scripts/`.
 
 | Directory     | Contains                      | Produced in                                                    |
 | ------------- | ----------------------------- | -------------------------------------------------------------- |
@@ -17,7 +18,7 @@ Every file here ends with a provenance footer — an HTML comment naming the lab
 that produced the file, for example
 `<!-- produced-by: Lab 05 — branch-rules -->`.
 
-`curriculum/scripts/check-docs.sh` verifies that footer is present on every file
+`scripts/check-docs.sh` verifies that footer is present on every file
 and that the referenced lab exists. Run it before you open a PR.
 
 <!-- produced-by: Lab 00 — setup -->

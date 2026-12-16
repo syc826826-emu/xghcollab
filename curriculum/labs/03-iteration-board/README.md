@@ -20,7 +20,7 @@ work, visible without asking anyone.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Refresh the token scope
@@ -138,7 +138,7 @@ Note that it is per-project, not per-repository.
 Check your work:
 
 ```bash
-bash curriculum/labs/03-iteration-board/verify.sh
+bash labs/03-iteration-board/verify.sh
 ```
 
 ## What this solves

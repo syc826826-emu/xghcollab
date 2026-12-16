@@ -7,7 +7,7 @@ account, in whatever folder you cloned it into. Five rules keep that true.
 
 ## 1. Your GitHub identity is resolved, never written down
 
-`curriculum/scripts/env.sh` asks `gh` who you are and derives everything else
+`scripts/env.sh` asks `gh` who you are and derives everything else
 from the answer:
 
 | Variable        | Meaning                                   | Default                               |
@@ -57,7 +57,7 @@ the whole kit:
 | `rehearsal`         | the throwaway organization the labs are rehearsed in |
 
 ```bash
-XGH_TIER=rehearsal bash curriculum/labs/verify-all.sh
+XGH_TIER=rehearsal bash labs/verify-all.sh
 ```
 
 ## 2. Local paths are found, never assumed
@@ -81,17 +81,17 @@ A file committed to the repository cannot read a shell variable. Every such file
 carries a `{{ORG_LOGIN}}` placeholder instead of a literal, and the value is
 substituted once:
 
-| File                                | Written by         | Placeholder substituted                 |
-| ----------------------------------- | ------------------ | --------------------------------------- |
-| `.github/ISSUE_TEMPLATE/config.yml` | the kit (Task 2.2) | `curriculum/setup.md` §6, during Lab 00 |
-| `.github/CODEOWNERS`                | you, in Lab 07     | you, when you write the file            |
+| File                                | Written by         | Placeholder substituted      |
+| ----------------------------------- | ------------------ | ---------------------------- |
+| `.github/ISSUE_TEMPLATE/config.yml` | the kit (Task 2.2) | `setup.md` §6, during Lab 00 |
+| `.github/CODEOWNERS`                | you, in Lab 07     | you, when you write the file |
 
 If you add a file that must name the organization, give it the same
 placeholder — never a literal login.
 
 ## 4. Every script is Bash, and runs under Git Bash on Windows
 
-`curriculum/scripts/*.sh` and every lab's `verify.sh` are Bash 4 scripts. On
+`scripts/*.sh` and every lab's `verify.sh` are Bash 4 scripts. On
 Windows they run in the Git Bash that ships with Git for Windows. Two rules
 follow, and both are Windows-specific failure modes:
 
@@ -103,18 +103,18 @@ follow, and both are Windows-specific failure modes:
 
 ## 5. The toolchain is stated, and the shell is part of it
 
-`curriculum/toolchain.md` lists every tool with a Windows install command. Git
+`toolchain.md` lists every tool with a Windows install command. Git
 for Windows (Git Bash), Node 24 and pnpm 10 are **required** — the labs cannot
 run without them. Nothing in the kit needs WSL, and nothing in it needs a
 Linux container.
 
 ## Running this on another machine
 
-1. Install the toolchain — `curriculum/toolchain.md`.
+1. Install the toolchain — `toolchain.md`.
 2. Clone the repository anywhere you like.
 3. `gh auth login`, once, as yourself.
 4. `export GITHUB_USER="$(gh api user --jq .login)"`.
-5. `bash curriculum/scripts/probe-capabilities.sh`.
+5. `bash scripts/probe-capabilities.sh`.
 
 Nothing else changes. The labs, the verification scripts and the runbooks all
 read their targets from `env.sh`.

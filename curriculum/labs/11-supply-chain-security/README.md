@@ -23,7 +23,7 @@ with something that runs on every commit.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 Land the deliverables of this lab through a reviewed pull request, as every
@@ -196,7 +196,7 @@ harvested. End it with:
 Check your work:
 
 ```bash
-bash curriculum/labs/11-supply-chain-security/verify.sh
+bash labs/11-supply-chain-security/verify.sh
 ```
 
 ## What this solves

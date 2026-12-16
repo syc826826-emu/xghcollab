@@ -105,7 +105,7 @@ you would write anyway so that the policy lives in version control.
 The Enterprise audit log is a queryable record of every administrative action
 across the organization, streamed to a SIEM.
 
-**How the curriculum teaches it.** `curriculum/scripts/audit-trail.sh`
+**How the curriculum teaches it.** `scripts/audit-trail.sh`
 reconstructs the same answers from the public API: which PRs touched a path,
 who reviewed them, which merges bypassed a rule, which commits reached
 production and which approval unblocked each deployment.
@@ -142,6 +142,6 @@ with the risk each addresses; not reproduced.
 
 ## Your environment's actual results
 
-Paste the output of `bash curriculum/scripts/probe-capabilities.sh` here, and
+Paste the output of `bash scripts/probe-capabilities.sh` here, and
 note every row that disagrees with the matrix above. The disagreements are the
 interesting part.

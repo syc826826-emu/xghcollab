@@ -28,7 +28,7 @@
 # ------------------------------------------------------------------
 # ROW -> SPEC SECTION 8 FIDELITY MATRIX
 # ------------------------------------------------------------------
-# curriculum/enterprise-mapping.md is written from this output, so each row
+# enterprise-mapping.md is written from this output, so each row
 # names the section 8 matrix row of the design spec it answers:
 #
 #   rulesets                 -> Rulesets (repo-level)
@@ -48,7 +48,7 @@
 #
 # The three rows marked "Lab 00 verifies empirically" are the capabilities the
 # design spec singles out for the learner's own Lab 00 check. They are probed
-# here so the table pasted into curriculum/enterprise-mapping.md reports the
+# here so the table pasted into enterprise-mapping.md reports the
 # real answer instead of a recollection.
 set -uo pipefail
 

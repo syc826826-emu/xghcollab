@@ -24,7 +24,7 @@ trust in CI.
 Source the environment file in each new terminal:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Extend `.github/workflows/ci.yml` into the full pipeline
@@ -111,7 +111,7 @@ in CI. Add `commitlint` so a non-conventional message fails locally.
 Check your work:
 
 ```bash
-bash curriculum/labs/06-ci-gate/verify.sh
+bash labs/06-ci-gate/verify.sh
 ```
 
 ## What this solves

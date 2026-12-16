@@ -138,7 +138,7 @@ For the plan-by-plan reality of what your environment has, see
 - **What it is:** Cloud-hosted development environments provisioned from a devcontainer configuration.
 - **Who uses it:** Developers and new joiners.
 - **The question it answers:** How does a new joiner get the exact toolchain in minutes?
-- **Exercised in:** Optional in Lab 00 (`curriculum/setup.md` §8); otherwise not exercised — see the enterprise mapping.
+- **Exercised in:** Optional in Lab 00 (`setup.md` §8); otherwise not exercised — see the enterprise mapping.
 
 ### Copilot
 
@@ -222,7 +222,7 @@ For the plan-by-plan reality of what your environment has, see
 - **What it is:** An organization-level record of administrative and security-relevant events; the full queryable, streamable log is an Enterprise feature.
 - **Who uses it:** Security, compliance and platform administrators.
 - **The question it answers:** Who did what, when, and was any gate bypassed?
-- **Exercised in:** Lab 12, emulated by `curriculum/scripts/audit-trail.sh`.
+- **Exercised in:** Lab 12, emulated by `scripts/audit-trail.sh`.
 
 ### Enterprise Managed Users
 

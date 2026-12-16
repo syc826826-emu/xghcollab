@@ -12,13 +12,13 @@ pnpm verify
 
 ## Layout
 
-| Path               | Purpose                                                                       |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `src/domain/`      | Pure business rules — order shape, tax table, discounts, pricing. No I/O.     |
-| `src/application/` | Use cases. `placeOrder`, `exportReport`.                                      |
-| `src/infra/`       | Adapters — repository interface and in-memory implementation, logger, config. |
-| `docs/`            | Documentation produced by working on this service.                            |
-| `curriculum/`      | The training overlay. Not part of the product.                                |
+| Path                            | Purpose                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `src/domain/`                   | Pure business rules — order shape, tax table, discounts, pricing. No I/O.     |
+| `src/application/`              | Use cases. `placeOrder`, `exportReport`.                                      |
+| `src/infra/`                    | Adapters — repository interface and in-memory implementation, logger, config. |
+| `docs/`                         | Documentation produced by working on this service.                            |
+| `setup.md`, `labs/`, `scripts/` | The training overlay. Not part of the product.                                |
 
 ## Commands
 

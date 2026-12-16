@@ -24,12 +24,12 @@ it resolves your GitHub identity (`$GITHUB_USER`) and derives `$ORG_LOGIN` and
 `$TEACHME` from it:
 
 ```bash
-source curriculum/scripts/env.sh
+source scripts/env.sh
 ```
 
 ### 1. Follow the setup runbook
 
-Follow `curriculum/setup.md` sections 0–9. It is the runbook; this lab is the
+Follow `setup.md` sections 0–9. It is the runbook; this lab is the
 checkpoint at the end of it. In outline:
 
 - create the organization `$ORG_LOGIN` (derived from your own account) on the
@@ -45,7 +45,7 @@ outward-facing things and one of them moves this repository.
 
 ### 2. Least-privilege drill
 
-`curriculum/setup.md` §4.1 _is_ the drill. It grants the teammate `Triage` on
+`setup.md` §4.1 _is_ the drill. It grants the teammate `Triage` on
 `web-app` (they inherit `push` on the lab repository from `team-core`) and then
 has you attempt four actions **as the teammate**:
 
@@ -104,7 +104,7 @@ git push origin main
 Check your work:
 
 ```bash
-bash curriculum/labs/00-setup/verify.sh
+bash labs/00-setup/verify.sh
 ```
 
 ## What this solves
@@ -130,5 +130,5 @@ git rev-parse HEAD
 
 If you want to redo this lab from the start, run `git reset --hard <that-sha>`.
 Everything this lab creates on GitHub (the organization, teams and sibling
-repositories) is outside git history; `curriculum/scripts/reset.sh` handles the
+repositories) is outside git history; `scripts/reset.sh` handles the
 lab-owned repository state.
