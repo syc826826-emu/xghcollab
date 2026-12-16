@@ -1,0 +1,49 @@
+name: Bug report
+description: Something behaves differently from what it should
+title: '[Bug]: '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The more precisely the behaviour is described,
+        the faster it can be reproduced and fixed.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Which part of orders-api is affected?
+      placeholder: pricing, exportReport, config
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands or clicks that show the problem.
+      placeholder: |
+        1. Place an order for customer 'c-1' in region US-CA
+        2. Run `pnpm test`
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: input
+    id: severity
+    attributes:
+      label: Severity
+      description: P1 blocks a release, P2 degrades it, P3 is cosmetic.
+      placeholder: P2
+    validations:
+      required: true

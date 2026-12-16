@@ -1,0 +1,27 @@
+name: PR title
+
+on:
+  pull_request:
+    # `synchronize` is load-bearing. Without it this job never runs
+    # again after a push, so the `pr-title` status check is never reported for
+    # the new head SHA - and Lab 05 requires that check, so every pull request
+    # would sit at "Expected - Waiting for status to be reported" forever.
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the PR title follows the lab convention
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const ok = /^\[Lab \d{2}\] .+/.test(title);
+            if (!ok) {
+              core.setFailed(`PR title must look like "[Lab 03] ...", got: ${title}`);
+            }
