@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest';
+import { taxCents, taxRateBps } from './tax.js';
+
+describe('tax', () => {
+  it('exposes the rate in basis points', () => {
+    expect(taxRateBps('US-CA')).toBe(725);
+    expect(taxRateBps('GB')).toBe(2000);
+  });
+
+  it('rejects an unknown region', () => {
+    expect(() => taxRateBps('MARS')).toThrow('unknown region: MARS');
+  });
+
+  it('computes tax in cents, rounded to the nearest cent', () => {
+    expect(taxCents(10_000, 'US-CA')).toBe(725);
+    expect(taxCents(999, 'US-CA')).toBe(72);
+  });
+});
