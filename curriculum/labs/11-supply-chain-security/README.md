@@ -124,7 +124,7 @@ git commit -m "fix: read the legacy API key from the environment"
 git push -u origin lab/08-plant-secret
 ```
 
-If a push carrying the secret ever *succeeds*, the lab has failed — remove the
+If a push carrying the secret ever _succeeds_, the lab has failed — remove the
 string immediately and report it.
 
 ### 4. Add `osv-scanner` and `gitleaks` to CI
@@ -152,7 +152,7 @@ rules:
     languages: [typescript, javascript]
     paths:
       include:
-        - "src/application/**"
+        - 'src/application/**'
     pattern: console.log(...)
 ```
 
@@ -174,7 +174,7 @@ services contained this vulnerable version?" becomes a query.
 
 ### 7. Produce the artifact
 
-Write `docs/runbooks/security-incident.md` — what you do when a secret *does*
+Write `docs/runbooks/security-incident.md` — what you do when a secret _does_
 leak. The order matters: **rotate first, then remove**, because assume it was
 harvested. End it with:
 
@@ -201,7 +201,7 @@ bash curriculum/labs/11-supply-chain-security/verify.sh
 
 ## What this solves
 
-*Enforceability*, in the dimension where "someone must remember" is most
+_Enforceability_, in the dimension where "someone must remember" is most
 dangerous.
 
 ## Enterprise reality

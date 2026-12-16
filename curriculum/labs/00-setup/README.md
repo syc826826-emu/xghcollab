@@ -45,16 +45,16 @@ outward-facing things and one of them moves this repository.
 
 ### 2. Least-privilege drill
 
-`curriculum/setup.md` §4.1 *is* the drill. It grants the teammate `Triage` on
+`curriculum/setup.md` §4.1 _is_ the drill. It grants the teammate `Triage` on
 `web-app` (they inherit `push` on the lab repository from `team-core`) and then
 has you attempt four actions **as the teammate**:
 
-| # | Attempt | Command |
-|---|---|---|
-| a | push a branch to the lab repository | `git push origin lab/00-drill` |
-| b | merge a pull request | `gh pr merge <n> --repo "$REPO_SLUG" --admin` |
-| c | change repository settings | `gh api --method PATCH "repos/${REPO_SLUG}" -F has_issues=false` |
-| d | create a branch in `web-app` | `gh api --method POST "repos/${REPO_WEB_APP}/git/refs" -f ref=refs/heads/lab/00-drill` |
+| #   | Attempt                             | Command                                                                                |
+| --- | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| a   | push a branch to the lab repository | `git push origin lab/00-drill`                                                         |
+| b   | merge a pull request                | `gh pr merge <n> --repo "$REPO_SLUG" --admin`                                          |
+| c   | change repository settings          | `gh api --method PATCH "repos/${REPO_SLUG}" -F has_issues=false`                       |
+| d   | create a branch in `web-app`        | `gh api --method POST "repos/${REPO_WEB_APP}/git/refs" -f ref=refs/heads/lab/00-drill` |
 
 Run them as the teammate without switching accounts:
 
@@ -109,7 +109,7 @@ bash curriculum/labs/00-setup/verify.sh
 
 ## What this solves
 
-*Visibility* and *Enforceability* begin with permission boundaries. Access is
+_Visibility_ and _Enforceability_ begin with permission boundaries. Access is
 granted deliberately, per team, and is auditable — not scattered across twelve
 direct invitations.
 

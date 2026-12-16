@@ -67,7 +67,7 @@ this is available on the Free plan — **verify it empirically** rather than
 assuming. Confirm the merge button stays disabled until a `team-core` member
 approves.
 
-### 4. Build the check the native rule *cannot* express
+### 4. Build the check the native rule _cannot_ express
 
 Native code-owner review does not stop a team member from approving their own
 team's code when they are also the PR author. Write a `codeowner-approval` CI
@@ -76,13 +76,13 @@ job that:
 - parses `.github/CODEOWNERS`;
 - computes which paths the PR touched, via the files API:
   `gh api repos/$REPO_SLUG/pulls/<n>/files --jq '.[].filename'`.
-  (`github.event.pull_request.changed_files` is a *count*, not a list.)
+  (`github.event.pull_request.changed_files` is a _count_, not a list.)
 - fails unless an approving review came from an owner **who is not the PR
   author**.
 
 This is a real production pattern, not a workaround — teams need it even on
-Enterprise, because the platform rule is about *paths*, not about *independence
-of review*.
+Enterprise, because the platform rule is about _paths_, not about _independence
+of review_.
 
 ### 5. Enforce a branch naming convention
 
@@ -122,7 +122,7 @@ bash curriculum/labs/07-ownership-codeowners/verify.sh
 
 ## What this solves
 
-*Enforceability + Traceability.* "The core team owns this" becomes an
+_Enforceability + Traceability._ "The core team owns this" becomes an
 enforceable rule instead of a Slack message; and every PR names its accountable
 owners.
 

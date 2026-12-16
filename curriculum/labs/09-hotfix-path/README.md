@@ -54,7 +54,7 @@ anyone can prove exactly who authorised it".
 
 ### 3. Or don't merge to `main` at all
 
-The other real answer: ship the fix from the hotfix branch *without* merging
+The other real answer: ship the fix from the hotfix branch _without_ merging
 into `main` — cut a release from the hotfix branch, deploy it, and let `main`
 catch up later.
 
@@ -73,7 +73,7 @@ what does each cost?
 ### 4. Reconcile
 
 The sprint branch now lacks the fix. Open a PR `main` → your sprint branch (or
-cherry-pick) and land it *after* the sprint work is done:
+cherry-pick) and land it _after_ the sprint work is done:
 
 ```bash
 gh pr create --repo "$REPO_SLUG" --base <sprint-branch> --head main
@@ -115,7 +115,7 @@ bash curriculum/labs/09-hotfix-path/verify.sh
 
 ## What this solves
 
-*Enforceability without paralysis.* Emergency and routine changes each follow
+_Enforceability without paralysis._ Emergency and routine changes each follow
 their own track; governance is fast where it must be fast and strict where it
 must be strict.
 

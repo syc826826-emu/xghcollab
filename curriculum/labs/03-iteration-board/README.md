@@ -48,7 +48,7 @@ gh project create --owner "$ORG" --title "Northwind — Sprint 1"
 
 Add the Lab 01 and Lab 02 issues and PRs — first by hand in the web UI, then
 via the CLI. The item is identified by its **URL**; the positional argument is
-the *project* number:
+the _project_ number:
 
 ```bash
 gh project item-add <project-number> --owner "$ORG" \
@@ -95,16 +95,16 @@ A board you update by hand is a spreadsheet with extra steps. Open the
 project's **Workflows** menu (⋯ → **Workflows**). GitHub switched two workflows
 on when the board was created, and they are already running:
 
-| Workflow | Trigger | What it does |
-|---|---|---|
-| **Item closed** | an issue or pull request in the project is closed | sets `Status` to `Done` |
-| **Pull request merged** | a pull request in the project is merged | sets `Status` to `Done` |
+| Workflow                | Trigger                                           | What it does            |
+| ----------------------- | ------------------------------------------------- | ----------------------- |
+| **Item closed**         | an issue or pull request in the project is closed | sets `Status` to `Done` |
+| **Pull request merged** | a pull request in the project is merged           | sets `Status` to `Done` |
 
 The workflows move the **built-in `Status` field**. If you took the `Stage`
 route in task 4, the built-in `Status` is still on the card — watch that one
 move.
 
-**Make one fire.** Open a throwaway issue — *"Automation demo"* — add it to the
+**Make one fire.** Open a throwaway issue — _"Automation demo"_ — add it to the
 board, and then close it. Do **not** drag the card: watch `Status` change to
 `Done` by itself. That is the automation doing your job, and it is the thing a
 board is for.
@@ -116,7 +116,7 @@ next item you close lands in `In Review` instead of `Done`. That single setting
 is where a team encodes what "finished" means to them.
 
 The merge-triggered workflow behaves the same way: put a pull request on the
-board *before* you merge it, and the card moves on the merge. The third route —
+board _before_ you merge it, and the card moves on the merge. The third route —
 a workflow you write that calls the Projects GraphQL API — is Lab 06's
 material. `gh project` has no REST endpoint, so anything you write there will
 be GraphQL.
@@ -143,8 +143,8 @@ bash curriculum/labs/03-iteration-board/verify.sh
 
 ## What this solves
 
-*Visibility.* "Who is doing what, by when" without asking in standup — and the
-board is *derived* from issues and PRs, so it cannot drift out of sync the way
+_Visibility._ "Who is doing what, by when" without asking in standup — and the
+board is _derived_ from issues and PRs, so it cannot drift out of sync the way
 a spreadsheet does.
 
 ## Enterprise reality

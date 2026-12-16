@@ -46,13 +46,13 @@ Then create the five issues from the bug-report form
 (`.github/ISSUE_TEMPLATE/bug_report.yml`), each labelled `support:`, one for
 each of these five situations:
 
-| # | The issue | Its shape |
-|---|---|---|
-| 1 | Export report returns an empty CSV for orders placed today | the **canonical** report |
-| 2 | Export report returns an empty CSV for orders placed today (a second report of the same thing) | a **duplicate** of #1 |
-| 3 | The export screen shows a spinner forever, with no log line | needs a **repro** |
-| 4 | Checkout returns HTTP 500 for every customer since 09:00 | **P1** |
-| 5 | The export screen uses a slightly different font from the rest of the app | **P3** |
+| #   | The issue                                                                                      | Its shape                |
+| --- | ---------------------------------------------------------------------------------------------- | ------------------------ |
+| 1   | Export report returns an empty CSV for orders placed today                                     | the **canonical** report |
+| 2   | Export report returns an empty CSV for orders placed today (a second report of the same thing) | a **duplicate** of #1    |
+| 3   | The export screen shows a spinner forever, with no log line                                    | needs a **repro**        |
+| 4   | Checkout returns HTTP 500 for every customer since 09:00                                       | **P1**                   |
+| 5   | The export screen uses a slightly different font from the rest of the app                      | **P3**                   |
 
 For example:
 
@@ -77,7 +77,7 @@ gh api "repos/$REPO_SLUG" --jq .has_discussions
 gh api --method PATCH "repos/$REPO_SLUG" -F has_discussions=true
 ```
 
-Create the *RFC* category if the default set does not have one (**Settings →
+Create the _RFC_ category if the default set does not have one (**Settings →
 Discussions → Categories**), then open a Discussion in it:
 
 > Polling vs SSE for export status?
@@ -163,7 +163,7 @@ bash curriculum/labs/02-triage-and-discuss/verify.sh
 
 ## What this solves
 
-*Visibility + Traceability.* Open-ended questions do not belong in the task
+_Visibility + Traceability._ Open-ended questions do not belong in the task
 list, and decisions must outlive the chat window.
 
 ## Enterprise reality

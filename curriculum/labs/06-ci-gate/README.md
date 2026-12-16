@@ -58,13 +58,13 @@ timing). Open a PR and watch the checks go red.
 ### 3. Wire the gate
 
 Add the CI job names to the Lab 05 ruleset's `required_status_checks`. Observe
-the merge button disabled with *"Expected — Waiting for status to be
-reported."*
+the merge button disabled with _"Expected — Waiting for status to be
+reported."_
 
 ### 4. Understand required-check semantics
 
-Test both sides of the classic footgun: a required check that is *never
-reported* blocks forever, while a check that is *skipped* usually does not.
+Test both sides of the classic footgun: a required check that is _never
+reported_ blocks forever, while a check that is _skipped_ usually does not.
 Rename a job so the required context no longer matches, watch the PR become
 permanently unmergeable, then fix it.
 
@@ -83,7 +83,7 @@ the diagnosis in `docs/runbooks/flaky-test-triage.md` ending with:
 act -j verify -P ubuntu-latest=nektos/act-environments-ubuntu:24.04
 ```
 
-Note the Windows/Docker path-mapping caveats. `act` is for *debugging*; CI
+Note the Windows/Docker path-mapping caveats. `act` is for _debugging_; CI
 remains the source of truth.
 
 ### 7. Lint the workflow itself
@@ -116,7 +116,7 @@ bash curriculum/labs/06-ci-gate/verify.sh
 
 ## What this solves
 
-*Enforceability*, and the "nobody has to remember" pain point. Quality stops
+_Enforceability_, and the "nobody has to remember" pain point. Quality stops
 depending on which developer happened to run the right commands before pushing.
 
 ## Enterprise reality

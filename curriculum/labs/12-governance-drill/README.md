@@ -2,9 +2,9 @@
 
 # Lab 12 — Governance and the audit trail
 
-**Scenario.** Audit time. Someone asks: *who changed `src/domain/pricing.ts` in
+**Scenario.** Audit time. Someone asks: _who changed `src/domain/pricing.ts` in
 the last 90 days, who reviewed it, was any gate bypassed, and what was deployed
-to production?* No spreadsheets. No Slack archaeology. You have an afternoon.
+to production?_ No spreadsheets. No Slack archaeology. You have an afternoon.
 
 **Estimated time:** 75 minutes
 **Prerequisites:** Lab 00–Lab 11
@@ -89,7 +89,7 @@ token is gone, so the credential has to outlive the removal — by exactly one
 step.
 
 Write `docs/runbooks/offboarding.md`: the checklist a real enterprise runs when
-someone leaves. Note that on GHE with EMU this is *automatic* on IdP
+someone leaves. Note that on GHE with EMU this is _automatic_ on IdP
 deprovisioning; without EMU, "they still had access to three repositories" is
 a real and common incident. End it with:
 
@@ -138,7 +138,7 @@ bash curriculum/labs/12-governance-drill/verify.sh
 
 ## What this solves
 
-*Traceability.* Requirement → code → review → approval → deployment → release
+_Traceability._ Requirement → code → review → approval → deployment → release
 is one query, not a week of archaeology.
 
 ## Enterprise reality

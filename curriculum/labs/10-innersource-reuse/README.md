@@ -34,7 +34,7 @@ gh search repos "tax" --owner "$ORG"
 ```
 
 Record the search you ran and what you found. In a real enterprise this is why
-*Internal Repositories* — org-wide read access to every repository — exists.
+_Internal Repositories_ — org-wide read access to every repository — exists.
 
 ### 2. Open an issue in the source repository
 
@@ -62,7 +62,7 @@ gh pr create --repo "${REPO_WEB_APP}" \
 ```
 
 > **Why a bare `${ORG}:feat/...` push does not work.** `git push
-> "${ORG}:feat/42-export-report"` looks like a `remote:branch` pair, but git
+"${ORG}:feat/42-export-report"` looks like a `remote:branch` pair, but git
 > parses a repository argument containing a `:` as a **URL** — so it tries to
 > resolve a host named after your organization and fails. Write the URL and
 > the refspec separately, as above (or use the clone's `origin`).
@@ -84,7 +84,7 @@ Rather than copy-paste, publish the shared code so the consumer installs it:
 
 Prove the consumer installs and imports it, and that the build fails if the
 dependency is wrong. Prefer **Option A**: it is what enterprises actually do,
-and it is the version that keeps the shared code *shared*.
+and it is the version that keeps the shared code _shared_.
 
 The verifier reads the package list and the consumer's `package.json`, and
 needs the `read:packages` scope:
@@ -126,7 +126,7 @@ bash curriculum/labs/10-innersource-reuse/verify.sh
 
 ## What this solves
 
-*Visibility + reuse.* Code stops being invisible across team boundaries, and
+_Visibility + reuse._ Code stops being invisible across team boundaries, and
 the cost of contributing upward becomes the same as contributing to your own
 team.
 

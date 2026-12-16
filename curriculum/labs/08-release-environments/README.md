@@ -78,7 +78,7 @@ repositories on the Free plan — this is the one enterprise gate you can
 actually pull the lever on for free.
 
 The branch policy itself is a **separate endpoint**. `deployment_branch_policy`
-is an object of two booleans; the *names* are created by:
+is an object of two booleans; the _names_ are created by:
 
 ```bash
 gh api --method POST "repos/$REPO_SLUG/environments/production/deployment-branch-policies" \
@@ -140,7 +140,7 @@ Two details that matter:
   is committed to a repository with secret-scanning push protection enabled. A
   literal credential-shaped string here would block the kit's own push.
 - **One literal, no concatenation.** Push protection matches the raw text of
-  the commit, so `'sk_live_' + 'abc…'` would *not* be caught and the lab would
+  the commit, so `'sk_live_' + 'abc…'` would _not_ be caught and the lab would
   demonstrate nothing. Write it as a single string.
 
 Commit it, but **do not push it yet** — Lab 11 handles that. `main` must stay
@@ -176,7 +176,7 @@ bash curriculum/labs/08-release-environments/verify.sh
 
 ## What this solves
 
-*Enforceability* at the deployment boundary. "Don't release without approval"
+_Enforceability_ at the deployment boundary. "Don't release without approval"
 becomes a platform gate, and the release process is documented in code and in
 a runbook rather than in one person's memory.
 

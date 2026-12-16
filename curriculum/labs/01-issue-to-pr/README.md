@@ -2,7 +2,7 @@
 
 # Lab 01 — Issue → branch → pull request
 
-**Scenario.** The product manager files issue *"Export order report as CSV"*.
+**Scenario.** The product manager files issue _"Export order report as CSV"_.
 Pick it up.
 
 **Estimated time:** 60 minutes
@@ -143,14 +143,14 @@ bash curriculum/labs/01-issue-to-pr/verify.sh
 
 ## What this solves
 
-*Visibility.* One canonical entry point per unit of work; the link from
+_Visibility._ One canonical entry point per unit of work; the link from
 requirement → code → closure is machine-followable, which is what makes Lab 12's
 audit possible.
 
 ## Enterprise reality
 
 On GHE, the PR body auto-fills from the template, branch names are validated
-against a naming convention, and required issue links can be *enforced* rather
+against a naming convention, and required issue links can be _enforced_ rather
 than conventional.
 
 ## Resume point

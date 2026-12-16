@@ -85,7 +85,7 @@ runbook — API shapes change.
   rule. (Attempt it on a scratch branch or in a throwaway clone; do not run it
   against the lab repository.)
 - Delete a merged branch → rejected — but only for the branches this ruleset
-  targets. The `deletion` rule is scoped to them, so deleting a *feature*
+  targets. The `deletion` rule is scoped to them, so deleting a _feature_
   branch is blocked by neither this ruleset nor branch protection. To delete
   feature branches on merge, turn on the repository setting instead:
   `gh api --method PATCH "repos/$REPO_SLUG" -F delete_branch_on_merge=true`.
@@ -93,7 +93,7 @@ runbook — API shapes change.
   administrators too — there is no admin bypass on a ruleset. The only
   exemptions are the actors you list in `bypass_actors`, and that list is empty
   right now. Note the difference from classic branch protection, which has an
-  "include administrators" toggle: there, `--admin` *would* bypass the gate,
+  "include administrators" toggle: there, `--admin` _would_ bypass the gate,
   and the bypass would be recorded in the audit log.
 - Push a commit whose message does not match the pattern → rejected.
 
@@ -124,14 +124,14 @@ gh api --method PUT "repos/$REPO_SLUG/branches/main/protection" \
 
 Then try to push as the teammate (who is in `team-core` only) → rejected.
 **Notice why this works at all:** push restrictions work in public repositories
-owned by a *GitHub Free organization*. A personal-account repository on the
+owned by a _GitHub Free organization_. A personal-account repository on the
 Free plan cannot do this. The org transfer in Lab 00 is what unlocked it.
 
 ### 4. Bypass lists
 
 Add the teammate (`$TEACHME`) to the `main` ruleset's `bypass_actors`, then
-exercise the bypass. Note the docs rule: *actors may only be added to bypass
-lists when the repository belongs to an organization*. Again, only possible
+exercise the bypass. Note the docs rule: _actors may only be added to bypass
+lists when the repository belongs to an organization_. Again, only possible
 because the repository is in the org. **Every bypass is recorded** — Lab 12
 will prove it.
 
@@ -183,7 +183,7 @@ repositories and applies it to each.
 Read what rulesets do that branch protection cannot: pattern matching with
 `fnmatch`, multiple rulesets applying to the same branch simultaneously,
 commit-metadata rules, and tiering enforcement on/off without deleting the
-ruleset. (Only *one* branch protection rule can apply at a time — that
+ruleset. (Only _one_ branch protection rule can apply at a time — that
 restriction does not apply to rulesets.)
 
 ### 8. Produce the artifact
@@ -217,7 +217,7 @@ bash curriculum/labs/05-branch-rules/verify.sh
 
 ## What this solves
 
-*Enforceability.* "Don't push to `main`" stops being a convention that breaks
+_Enforceability._ "Don't push to `main`" stops being a convention that breaks
 under deadline pressure and becomes a platform rule that holds for everyone
 equally.
 

@@ -119,7 +119,7 @@ gh pr merge <n> --repo "$REPO_SLUG" --admin
 On **classic branch protection** (create a rule on `main` in Settings →
 Branches if you have not already) an admin merge is **allowed**, and the bypass
 is recorded — you will hunt for it in Lab 12. Remember the difference Lab 05
-shows you: once the classic protection is replaced by a *ruleset*, the same
+shows you: once the classic protection is replaced by a _ruleset_, the same
 command is **rejected**, because a ruleset applies to administrators too, and
 the only exemptions are the actors listed in `bypass_actors`.
 
@@ -150,7 +150,7 @@ bash curriculum/labs/04-code-review/verify.sh
 
 ## What this solves
 
-*Enforceability.* Review becomes a gate with a state machine, not a favour
+_Enforceability._ Review becomes a gate with a state machine, not a favour
 someone waves through because they are senior or in a hurry.
 
 ## Enterprise reality
