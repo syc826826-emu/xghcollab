@@ -8,13 +8,15 @@ source "${SCRIPT_DIR}/../../scripts/env.sh" || exit 1
 api() { gh api "$@" 2>/dev/null; }
 
 # Find a merged PR that has both a CHANGES_REQUESTED and an APPROVED review
+# `tr -d '\r'` because Windows jq.exe emits CRLF, and a trailing \r in the PR
+# number becomes an invalid control character in the API URL.
 prs="$(api "repos/${REPO_SLUG}/pulls?state=closed&per_page=100" \
-  | jq -r '.[] | select(.merged_at != null) | .number')"
+  | jq -r '.[] | select(.merged_at != null) | .number' | tr -d '\r')"
 
 found_both=""
 found_teammate=""
 for pr in $prs; do
-  states="$(api "repos/${REPO_SLUG}/pulls/${pr}/reviews" | jq -r '.[].state' | sort -u | tr '\n' ',')"
+  states="$(api "repos/${REPO_SLUG}/pulls/${pr}/reviews" | jq -r '.[].state' | tr -d '\r' | sort -u | tr '\n' ',')"
   # Test the two states independently. The states are sorted alphabetically, so
   # the string reads "APPROVED,CHANGES_REQUESTED" — an ordered glob
   # (*CHANGES_REQUESTED*APPROVED*) can never match it.
