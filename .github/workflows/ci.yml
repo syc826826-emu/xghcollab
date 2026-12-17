@@ -56,8 +56,8 @@ jobs:
             echo "| verify | ${JOB_STATUS} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-  verify-gate:
-    name: verify-gate
+  verify:
+    name: verify
     needs: [verify-matrix]
     if: always()
     runs-on: ubuntu-latest
