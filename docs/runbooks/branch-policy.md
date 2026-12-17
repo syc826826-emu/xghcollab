@@ -1,0 +1,52 @@
+# Branch policy
+
+What protects `main`, why the rules exist, who may bypass them, and how to ask
+for an exception.
+
+## What the rules are
+
+`main` is protected by the `main-protection` ruleset, stored as code in
+`.github/rulesets/main.json`:
+
+- **Pull request required** — one approving review from someone other than the
+  author, all review threads resolved, and the last push approved.
+- **Required status checks** — `verify` and `pr-title` must pass on the head
+  commit before merge.
+- **Conventional commits** — every commit message must match
+  `^(feat|fix|refs|docs|test|chore|perf|ci)(\(.+\))?: .{1,72}$`.
+- **No force pushes, no deletions** — history on `main` is append-only.
+
+A second ruleset, `hotfix-track` (`.github/rulesets/hotfix.json`), protects
+`hotfix/**` with `non_fast_forward`. It does not relax the rules on `main`:
+rulesets aggregate, and the most restrictive rule wins.
+
+Rulesets cannot express "only these teams may push", so classic branch
+protection (`.github/rulesets/main-branch-protection.json`) adds a push
+restriction: only `team-platform` may push to `main`.
+
+## Why they exist
+
+A senior engineer pushed straight to `main` and broke the build. A rule that
+lives in the platform holds under deadline pressure; a rule that lives in
+people's habits does not. Rulesets apply to administrators too, so there is no
+quiet `--admin` way past them.
+
+## Who may bypass them
+
+Nobody by default. The only exemptions are the actors listed in the ruleset's
+`bypass_actors`. The `main` ruleset lists the teammate simulator account
+(`Merlin-Song`) with `bypass_mode: pull_request`: that actor may merge a pull
+request without meeting the pull request requirements, and every bypass is
+recorded in the audit trail. A bypass actor cannot push directly to `main`.
+
+## How to request an exception
+
+1. Open an issue describing what is blocked and why the normal path cannot
+   clear it.
+2. A repository administrator adds the account to `bypass_actors` with
+   `bypass_mode: pull_request` for the shortest time that solves the problem.
+3. Use the bypass to merge the pull request, and say in the pull request that
+   the bypass was used.
+4. Remove the actor from `bypass_actors` once the exception is over.
+
+<!-- produced-by: Lab 05 — branch-rules -->
