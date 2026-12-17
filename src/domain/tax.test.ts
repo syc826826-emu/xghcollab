@@ -15,4 +15,8 @@ describe('tax', () => {
     expect(taxCents(10_000, 'US-CA')).toBe(725);
     expect(taxCents(999, 'US-CA')).toBe(72);
   });
+
+  it('rounds half a cent up rather than down', () => {
+    expect(taxCents(1_000, 'US-CA')).toBe(73);
+  });
 });
