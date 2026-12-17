@@ -7,10 +7,20 @@ source "${SCRIPT_DIR}/../../scripts/env.sh" || exit 1
 
 api() { gh api "$@" 2>/dev/null; }
 
-rulesets="$(api "repos/${REPO_SLUG}/rulesets")"
+# The list endpoint returns ruleset summaries without conditions or rules, so
+# fetch each ruleset by id and build a list of full objects first. `tr -d '\r'`
+# because Windows jq emits CRLF, and a trailing \r breaks API URLs and integer
+# comparisons.
+ruleset_ids="$(api "repos/${REPO_SLUG}/rulesets" | jq -r '.[].id' | tr -d '\r')"
+rulesets="[]"
+for rs_id in $ruleset_ids; do
+  rs_detail="$(api "repos/${REPO_SLUG}/rulesets/${rs_id}")"
+  [ -n "$rs_detail" ] || continue
+  rulesets="$(printf '%s' "$rulesets" | jq --argjson d "$rs_detail" '. + [$d]')"
+done
 
-main_targets="$(printf '%s' "$rulesets" | jq -r '[.[] | select(.target == "branch") | select((.conditions.ref_name.include // []) | any(. == "refs/heads/main" or . == "~DEFAULT_BRANCH"))] | length' 2>/dev/null)"
-hotfix_targets="$(printf '%s' "$rulesets" | jq -r '[.[] | select(.target == "branch") | select((.conditions.ref_name.include // []) | any(. == "hotfix/**"))] | length' 2>/dev/null)"
+main_targets="$(printf '%s' "$rulesets" | jq -r '[.[] | select(.target == "branch") | select((.conditions.ref_name.include // []) | any(. == "refs/heads/main" or . == "~DEFAULT_BRANCH"))] | length' 2>/dev/null | tr -d '\r')"
+hotfix_targets="$(printf '%s' "$rulesets" | jq -r '[.[] | select(.target == "branch") | select((.conditions.ref_name.include // []) | any(. == "hotfix/**" or (. | startswith("refs/heads/hotfix"))))] | length' 2>/dev/null | tr -d '\r')"
 if [ "${main_targets:-0}" -ge 1 ] && [ "${hotfix_targets:-0}" -ge 1 ]; then
   ok "a ruleset targets the default branch and one targets hotfix/**"
 else
@@ -22,7 +32,7 @@ main_rs="$(printf '%s' "$rulesets" | jq -r '
   [ .[]
     | select(.target == "branch")
     | select((.conditions.ref_name.include // []) | any(. == "refs/heads/main" or . == "~DEFAULT_BRANCH"))
-  ] | .[0].id // empty')"
+  ] | .[0].id // empty' | tr -d '\r')"
 
 if [ -n "$main_rs" ]; then
   ok "a ruleset targets the default branch (id ${main_rs})"
@@ -30,7 +40,7 @@ if [ -n "$main_rs" ]; then
   rs_body="$(api "repos/${REPO_SLUG}/rulesets/${main_rs}")"
 
   for rule in pull_request required_status_checks commit_message_pattern non_fast_forward; do
-    present="$(printf '%s' "$rs_body" | jq -r --arg r "$rule" '[.rules[]? | select(.type == $r)] | length')"
+    present="$(printf '%s' "$rs_body" | jq -r --arg r "$rule" '[.rules[]? | select(.type == $r)] | length' | tr -d '\r')"
     if [ "${present:-0}" -ge 1 ]; then
       ok "the default-branch ruleset has a '${rule}' rule"
     else
@@ -38,7 +48,7 @@ if [ -n "$main_rs" ]; then
     fi
   done
 
-  bypass="$(printf '%s' "$rs_body" | jq '.bypass_actors | length')"
+  bypass="$(printf '%s' "$rs_body" | jq '.bypass_actors | length' | tr -d '\r')"
   if [ "${bypass:-0}" -ge 1 ]; then
     ok "the default-branch ruleset has a bypass list"
   else
@@ -49,7 +59,7 @@ else
 fi
 
 # A ruleset targeting hotfix/**
-hotfix_rs="$(printf '%s' "$rulesets" | jq -r '.[] | select(.conditions.ref_name.include // [] | any(startswith("refs/heads/hotfix"))) | .id' | head -1)"
+hotfix_rs="$(printf '%s' "$rulesets" | jq -r '.[] | select(.conditions.ref_name.include // [] | any(startswith("refs/heads/hotfix"))) | .id' | tr -d '\r' | head -1)"
 if [ -n "$hotfix_rs" ]; then
   ok "a ruleset targets hotfix/** (id ${hotfix_rs})"
 else
