@@ -26,10 +26,22 @@ else
 fi
 
 # 2. The ruleset requires the CI contexts
-rs_body="$(api "repos/${REPO_SLUG}/rulesets" | jq -r '[.[] | select(.target == "branch") | select((.conditions.ref_name.include // []) | any(. == "refs/heads/main" or . == "~DEFAULT_BRANCH"))] | .[0].id // empty')"
-if [ -n "$rs_body" ]; then
-  contexts="$(api "repos/${REPO_SLUG}/rulesets/${rs_body}" \
-    | jq -r '[.rules[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | join(",")')"
+# The ruleset list endpoint returns summaries without `conditions`, so fetch
+# each ruleset by id. `tr -d '\r'` because Windows jq emits CRLF, and a
+# trailing \r breaks API URLs and string comparisons.
+ruleset_ids="$(api "repos/${REPO_SLUG}/rulesets" | jq -r '.[].id' | tr -d '\r')"
+main_rs=""
+for rs_id in $ruleset_ids; do
+  rs_detail="$(api "repos/${REPO_SLUG}/rulesets/${rs_id}")"
+  [ -n "$rs_detail" ] || continue
+  if printf '%s' "$rs_detail" | jq -e '.target == "branch" and ((.conditions.ref_name.include // []) | any(. == "refs/heads/main" or . == "~DEFAULT_BRANCH"))' >/dev/null 2>&1; then
+    main_rs="$rs_id"
+    break
+  fi
+done
+if [ -n "$main_rs" ]; then
+  contexts="$(api "repos/${REPO_SLUG}/rulesets/${main_rs}" \
+    | jq -r '[.rules[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | join(",")' | tr -d '\r')"
   if [ -n "$contexts" ]; then
     ok "the ruleset requires status checks (${contexts})"
   else
@@ -41,7 +53,7 @@ fi
 
 # 3. The latest CI run on main succeeded
 latest="$(api "repos/${REPO_SLUG}/actions/workflows/ci.yml/runs?branch=main&per_page=1" \
-  | jq -r '.workflow_runs[0].conclusion // "none"')"
+  | jq -r '.workflow_runs[0].conclusion // "none"' | tr -d '\r')"
 check "the latest CI run on main concluded successfully" "success" "$latest"
 
 # 4. The flake runbook exists
