@@ -67,6 +67,12 @@ false` and `do_not_enforce_on_create: false`.
   `scripts/apply-rulesets.sh`, which applies one ruleset JSON to every
   repository it is given (it created `hotfix-track` on the sibling
   repositories).
+- **The last pusher must not be the reviewer.** Under
+  `require_last_push_approval`, an approval only counts when someone other than
+  the account that pushed the latest commit approves it. Make sure git
+  authenticates as your own account (`gh auth setup-git`): if a credential
+  helper still has the teammate's credentials, git pushes as the teammate, and
+  the teammate's own approval cannot satisfy the rule.
 
 ## How to request an exception
 
