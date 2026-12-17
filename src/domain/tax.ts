@@ -15,5 +15,5 @@ export function taxRateBps(region: string): number {
 }
 
 export function taxCents(subtotalCents: number, region: string): number {
-  return Math.round((subtotalCents * taxRateBps(region)) / 10_000);
+  return Math.floor((subtotalCents * taxRateBps(region)) / 10_000);
 }
