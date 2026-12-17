@@ -25,12 +25,12 @@ The organization has three teams, with deliberately asymmetric membership:
 
 Every repository below is owned by the `syc826826-emu` organization:
 
-| Repository     | What it is                                      | Team access                                  |
-| -------------- | ----------------------------------------------- | -------------------------------------------- |
-| `xghcollab`    | The lab repository; holds `orders-api`          | `team-core` (push), `team-platform` (push)   |
-| `platform-api` | Platform service where shared modules live      | No team grant yet                            |
-| `shared-lib`   | Shared package repository                       | No team grant yet                            |
-| `web-app`      | Web client that consumes the shared module      | `team-web` (triage only)                     |
+| Repository     | What it is                                 | Team access                                |
+| -------------- | ------------------------------------------ | ------------------------------------------ |
+| `xghcollab`    | The lab repository; holds `orders-api`     | `team-core` (push), `team-platform` (push) |
+| `platform-api` | Platform service where shared modules live | No team grant yet                          |
+| `shared-lib`   | Shared package repository                  | No team grant yet                          |
+| `web-app`      | Web client that consumes the shared module | `team-web` (triage only)                   |
 
 Because the repositories belong to the organization rather than to a personal
 account, team-based access, rulesets and CODEOWNERS all work as the labs expect.
