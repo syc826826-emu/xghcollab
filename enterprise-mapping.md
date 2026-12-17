@@ -142,6 +142,38 @@ with the risk each addresses; not reproduced.
 
 ## Your environment's actual results
 
-Paste the output of `bash scripts/probe-capabilities.sh` here, and
-note every row that disagrees with the matrix above. The disagreements are the
-interesting part.
+Probe run on 2026-12-17 against `syc826826-emu/xghcollab` (learner tier):
+
+```
+CAPABILITY                           VERDICT          VALUE
+--------------------------------------------------------------------------------
+rulesets API (repo level)            AVAILABLE        reachable
+branch protection                    AVAILABLE        reachable, not configured (HTTP 404)
+environments (repo level)            AVAILABLE        reachable
+actions enabled                      AVAILABLE        true
+secret push protection enabled       BLOCKED          disabled
+code scanning enabled                BLOCKED          (no value reported)
+discussions enabled                  AVAILABLE        true
+required code-owner review           AVAILABLE        reachable, not configured (HTTP 404)
+branch push restrictions             AVAILABLE        reachable, not configured (HTTP 404)
+ruleset bypass lists                 AVAILABLE        reachable (0)
+teams                                AVAILABLE        reachable
+org-wide rulesets                    ENTERPRISE-ONLY  paid plan required (HTTP 403)
+org audit log                        ENTERPRISE-ONLY  paid plan required (HTTP 404)
+projects (needs read:project scope)  AVAILABLE        reachable
+```
+
+### Disagreements with the matrix
+
+- **secret push protection enabled — BLOCKED (disabled).** The matrix lists
+  secret scanning and push protection as available on Free public repositories,
+  but they are not enabled on this repository yet. This is a setting, not a
+  plan gate; Lab 11 turns it on.
+- **code scanning enabled — BLOCKED (no value reported).** CodeQL code scanning
+  is available on Free public repositories, but no code-scanning configuration
+  exists yet, so the API reports no status. Lab 11 adds the workflow.
+- Every other row agrees with §8: org-wide rulesets and the org audit log are
+  Enterprise-only, as predicted, and the three repo-level capabilities
+  "verified empirically" in Lab 00 (required code-owner review, branch push
+  restrictions, ruleset bypass lists) all answer on this org-owned public
+  repository.
