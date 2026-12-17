@@ -32,7 +32,8 @@ What else was on the table, and why it was not chosen.
 
 ## Index
 
-| ADR | Title | Status | Date |
-| --- | ----- | ------ | ---- |
+| ADR                                             | Title                   | Status   | Date       |
+| ----------------------------------------------- | ----------------------- | -------- | ---------- |
+| [ADR-0001](ADR-0001-export-status-transport.md) | Export status transport | Accepted | 2026-12-17 |
 
 <!-- produced-by: Lab 00 — setup -->
