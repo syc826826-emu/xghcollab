@@ -34,7 +34,7 @@ fi
 
 # 4. A merged PR titled for this lab exists
 merged="$(api "repos/${REPO_SLUG}/pulls?state=closed&per_page=100" \
-  | jq -r --arg re '^\\[Lab 01\\]' '.[] | select(.merged_at != null) | select(.title | test($re)) | .number' | head -1)"
+  | jq -r --arg re '^\[Lab 01\]' '.[] | select(.merged_at != null) | select(.title | test($re)) | .number' | head -1)"
 if [ -n "$merged" ]; then
   ok "a merged PR titled '[Lab 01] ...' exists (#${merged})"
 else
