@@ -31,7 +31,13 @@ done
 iteration_field="$(printf '%s' "$fields_json" | jq -r '.fields[]? | select(.name == "Iteration" and ((.type // "") | test("iteration"; "i"))) | .name' | head -1)"
 check "field 'Iteration' is an iteration field" "Iteration" "${iteration_field:-none}"
 
-estimate_field="$(printf '%s' "$fields_json" | jq -r '.fields[]? | select(.name == "Estimate" and ((.type // "") | test("number"; "i"))) | .name' | head -1)"
+# `gh project field-list --format json` reports every scalar field —
+# text, number and date alike — as "ProjectV2Field" and does not expose
+# dataType, so the Estimate type check goes through GraphQL instead.
+estimate_field="$(api graphql -f query='
+  query($org:String!,$num:Int!){
+    organization(login:$org){ projectV2(number:$num){ field(name:"Estimate"){ ... on ProjectV2Field { name dataType } } } }
+  }' -f org="$ORG" -F num="$proj_num" --jq '.data.organization.projectV2.field | select(.dataType == "NUMBER") | .name' 2>/dev/null | head -1)"
 check "field 'Estimate' is a number field" "Estimate" "${estimate_field:-none}"
 
 # The single-select field carries the four options: either the built-in
