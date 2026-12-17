@@ -39,6 +39,35 @@ Nobody by default. The only exemptions are the actors listed in the ruleset's
 request without meeting the pull request requirements, and every bypass is
 recorded in the audit trail. A bypass actor cannot push directly to `main`.
 
+## What we observed while applying them
+
+- **Ruleset API shape.** The ruleset API rejected the abbreviated rule
+  parameters (`pull_request` and `required_status_checks`) with `422 data
+matches no possible input`. `.github/rulesets/main.json` carries the full
+  parameter objects the API accepts: `dismiss_stale_reviews_on_push: false`,
+  `require_code_owner_review: false`, `strict_required_status_checks_policy:
+false` and `do_not_enforce_on_create: false`.
+- **`--admin` cannot bypass a ruleset.** `gh pr merge --admin` on a pull
+  request without its required approval is rejected with "Repository rule
+  violations found".
+- **The bypass list works, and is recorded.** With the teammate in
+  `bypass_actors`, the teammate merged a throwaway pull request without an
+  approving review. (`gh pr merge`'s client-side check reported that the base
+  branch policy prohibited the merge; the merge API accepted it for the bypass
+  actor.) The classic push restriction still applied: a bypass actor who is
+  not allowed to push to `main` is rejected with "You're not authorized to
+  push to this branch" until allowed through; the restriction was restored to
+  `team-platform` only afterwards.
+- **Aggregation.** A pull request from a `hotfix/...` branch into `main` is
+  still subject to `main-protection`; the looser `hotfix-track` ruleset never
+  relaxes it. Force-pushing to `hotfix/...` itself is rejected with "Cannot
+  force-push to this branch".
+- **Org-wide rulesets are Enterprise.** Creating an organization ruleset
+  returns `403 Upgrade to GitHub Team to enable this feature.` The stand-in is
+  `scripts/apply-rulesets.sh`, which applies one ruleset JSON to every
+  repository it is given (it created `hotfix-track` on the sibling
+  repositories).
+
 ## How to request an exception
 
 1. Open an issue describing what is blocked and why the normal path cannot
