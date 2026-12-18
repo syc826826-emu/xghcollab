@@ -165,9 +165,14 @@ jobs:
   # came from an owner who is not the pull request author. Team ownership is
   # read from GitHub's own team review-request state: the workflow token
   # cannot call the organization teams API (see the script).
+  #
+  # It runs only on an approving review. Before any approval the required
+  # review rule already blocks the merge, and a failed check run left on the
+  # head commit would keep blocking it even after a later successful run of
+  # the same context on that commit.
   codeowner-approval:
     name: codeowner-approval
-    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
+    if: github.event_name == 'pull_request_review' && github.event.review.state == 'approved'
     runs-on: ubuntu-latest
     permissions:
       contents: read

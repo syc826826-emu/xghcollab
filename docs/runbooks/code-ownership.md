@@ -12,11 +12,20 @@ organization literally — a committed file cannot read a shell variable — and
 
 | Pattern           | Owner team                     | Who to ask                     | Why                                                  |
 | ----------------- | ------------------------------ | ------------------------------ | ---------------------------------------------------- |
-| `*` (default)     | `@syc826826-emu/team-platform` | the maintainer account         | Everything not claimed by a more specific rule below |
+| `*` (default)     | `@syc826826-emu/team-platform` | the maintainer or the teammate | Everything not claimed by a more specific rule below |
 | `/src/domain/`    | `@syc826826-emu/team-core`     | the maintainer or the teammate | Core money logic: pricing, discounts, tax            |
-| `/docs/runbooks/` | `@syc826826-emu/team-platform` | the maintainer account         | Operational documentation                            |
-| `/labs/`          | `@syc826826-emu/team-platform` | the maintainer account         | The training overlay (see the note below)            |
-| `/scripts/`       | `@syc826826-emu/team-platform` | the maintainer account         | The training overlay (see the note below)            |
+| `/docs/runbooks/` | `@syc826826-emu/team-platform` | the maintainer or the teammate | Operational documentation                            |
+| `/labs/`          | `@syc826826-emu/team-platform` | the maintainer or the teammate | The training overlay (see the note below)            |
+| `/scripts/`       | `@syc826826-emu/team-platform` | the maintainer or the teammate | The training overlay (see the note below)            |
+
+**Why does `team-platform` have both accounts?** The workbook's team topology
+puts only the maintainer account in `team-platform`. With `CODEOWNERS` active,
+GitHub requires an approving review from the owner of every changed path, and
+a pull request author cannot approve their own pull request — so a
+`team-platform`-owned path (the default rule, `docs/runbooks/`, `.github/`)
+could never be merged when the only member opened the pull request. The
+teammate account was added to `team-platform` so the owning team has a second
+reviewer.
 
 **Why not `team-web`?** The workbook's template names
 `@syc826826-emu/team-web` for `/labs/` and `/scripts/`. GitHub only accepts a
@@ -44,13 +53,26 @@ request opened after the file is on `main`.
 
 1. **Automatic review requests.** When a pull request changes a path with a
    code owner, GitHub adds the owning team to the Reviewers box. This is
-   available on the Free plan.
+   available on the Free plan. Observed on a pull request touching
+   `src/domain/pricing.ts` and `docs/runbooks/code-ownership.md`: GitHub
+   auto-requested `team-core` (for the pricing change) and `team-platform`
+   (for the runbook).
 2. **Classic branch protection — Require review from Code Owners.** Enabled on
    `main` in `.github/rulesets/main-branch-protection.json` alongside the
    `team-platform` push restriction (`require_code_owner_reviews: true`,
    `required_approving_review_count: 1`). On this public repository the Free
    plan accepted the setting: `PUT .../branches/main/protection` succeeded.
-   The merge stays blocked until an owning team approves.
+   The merge stays blocked until the owner of every changed path approves.
+   GitHub resolves ownership per path with last-match-wins, so a pull request
+   touching `src/domain/pricing.ts` (`team-core`) and
+   `docs/runbooks/code-ownership.md` (`team-platform`) needs an approving
+   review from each owning team; one team's approval left
+   `reviewDecision: REVIEW_REQUIRED` while the other request was pending.
+   Before any approval the pull request reports
+   `mergeStateStatus: BLOCKED` and `reviewDecision: REVIEW_REQUIRED`; after
+   the required reviews it becomes `CLEAN` and `APPROVED`. A pull request
+   touching only `src/domain/pricing.ts` requests only `team-core` — proof
+   that the later `/src/domain/` rule overrides the default `*` rule.
 3. **The ruleset flag.** The workbook says
    `pull_request.require_code_owner_review` is the paid variant. Putting
    `require_code_owner_review: true` into the `main-protection` ruleset was
@@ -62,9 +84,15 @@ request opened after the file is on `main`.
    `.github/CODEOWNERS`, lists the files the pull request touched through the
    pull requests files API, resolves the last matching owner for each path,
    and passes only when an approving review came from an owner of a touched
-   path who is **not the pull request's author**. It also runs on
-   `pull_request_review` so an approval turns the check green. Two findings
-   from building it:
+   path who is **not the pull request's author**. It runs on
+   `pull_request_review` events whose review is `approved`, so an approval
+   turns the check green. Findings from building it:
+   - Running it on `pull_request` as well left a failed `codeowner-approval`
+     check run on the head commit before any review existed. That failed run
+     kept the pull request `BLOCKED` even after later successful runs of the
+     same check on the same commit; re-running the failed workflow run cleared
+     it. Skipping the job until an approving review exists avoids the trap —
+     the native review requirement already blocks the merge until then.
    - The workflow `GITHUB_TOKEN` cannot read organization team membership:
      `GET /orgs/{org}/teams/{team}/memberships/{user}` answers 404 for
      everyone (GitHub hides organization resources from the integration
@@ -75,7 +103,14 @@ request opened after the file is on `main`.
      review. A team that was requested (a `review_requested` timeline event)
      and is no longer pending therefore had a member review the pull request;
      combined with an approving review from someone other than the author,
-     the check passes.
+     the check passes. When the token's timeline view does not expose the
+     team requests, the script falls back to "owner teams that are no longer
+     pending" (the `CODEOWNERS` auto-request covers every owner team).
+   - `pull_request_review` is part of the workflow's `concurrency` group
+     (`ci-${{ github.ref }}-${{ github.event_name }}`). With the old shared
+     group, a review submitted while the push-triggered run was still going
+     cancelled that run; its matrix leg was cancelled, the `verify` gate
+     failed, and the pull request stayed blocked.
 5. **The `branch-name` CI job (required status check).** The head branch must
    match `^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$`. The `hotfix` and
    `lab` prefixes are part of the convention: the emergency path (Lab 09) and
