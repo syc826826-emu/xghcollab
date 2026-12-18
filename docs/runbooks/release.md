@@ -72,23 +72,27 @@ gh api "repos/$REPO_SLUG/environments/production/deployment-branch-policies" \
 
    ```bash
    # approve
+   jq -n --argjson id <environment-id> \
+     '{environment_ids: [$id], state: "approved", comment: "Approved for production"}' > /tmp/review.json
    GH_TOKEN="$(gh auth token --user Merlin-Song)" gh api --method POST \
      "repos/$REPO_SLUG/actions/runs/<run-id>/pending_deployments" \
-     -f 'environment_ids[]=<environment-id>' -f state=approved \
-     -f comment="Approved for production"
+     --input /tmp/review.json
 
    # reject (the "no accidental release" path)
+   jq -n --argjson id <environment-id> \
+     '{environment_ids: [$id], state: "rejected", comment: "Triggered by mistake"}' > /tmp/review.json
    GH_TOKEN="$(gh auth token --user Merlin-Song)" gh api --method POST \
      "repos/$REPO_SLUG/actions/runs/<run-id>/pending_deployments" \
-     -f 'environment_ids[]=<environment-id>' -f state=rejected \
-     -f comment="Triggered by mistake"
+     --input /tmp/review.json
    ```
 
    - **Approved**: the `deploy-production` job resumes and completes; the
      deployment history records a successful production deployment.
-   - **Rejected**: the production job fails and nothing reaches production;
-     the staging deployment from the same run stands. The pending deployment
-     stays visible in the deployment history with its rejected status.
+   - **Rejected**: the production job fails, the run concludes `failure`, and
+     nothing reaches production; the staging deployment from the same run
+     stands. The production deployment ends with status `failure` (the
+     Deployments API has no separate "rejected" state) while the workflow run
+     record and the review comment are the audit trail for the rejection.
 
 3. Watch the run finish with `gh run view <run-id>` and confirm the deployment
    statuses:
@@ -109,6 +113,27 @@ gh release create v0.1.0 --generate-notes --title "v0.1.0" --repo "$REPO_SLUG"
 
 The GitHub Release is the human-facing record; the deployment history and the
 workflow run are the audit trail of what actually shipped.
+
+## What we observed while applying it
+
+- **Free plan.** Required reviewers and deployment branch policies on the
+  `production` environment were accepted on this public repository on the Free
+  plan.
+- **Waiting.** Merging the release workflow deployed `staging` automatically
+  (`in_progress` → `success`), then `deploy-production` sat in `waiting`. The
+  production deployment already existed with status `waiting`.
+  `GET repos/<owner>/<repo>/actions/runs/<run-id>/pending_deployments` listed
+  it with its environment id, `Merlin-Song` as the reviewer, and
+  `current_user_can_approve: false` for the maintainer account — only the
+  required reviewer can approve or reject.
+- **Approval.** Posting `state: "approved"` as `Merlin-Song` moved the
+  deployment `waiting` → `queued` → `in_progress` → `success`; the job
+  completed and the run concluded `success`.
+- **Accidental run.** `gh workflow run release.yml --ref main` re-ran the
+  whole pipeline: staging deployed again and production waited. Posting
+  `state: "rejected"` as `Merlin-Song` ended the production deployment in
+  `failure`, marked `deploy-production` failed, and the run concluded
+  `failure`; the staging deployment from that run stayed successful.
 
 ## If a release goes wrong
 
