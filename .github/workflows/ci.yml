@@ -13,7 +13,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # The event name is part of the group: a review submitted while the push run
+  # is still going must not cancel that run (a cancelled matrix leg makes the
+  # `verify` gate fail on the head commit and keeps the PR blocked).
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
