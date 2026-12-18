@@ -1,0 +1,80 @@
+# Code ownership
+
+Who owns which path in this repository, how ownership is enforced, and how to
+request an exception.
+
+## The map
+
+Ownership lives in `.github/CODEOWNERS`. A team handle must name the
+organization literally — a committed file cannot read a shell variable — and
+`@syc826826-emu/team-core` only resolves because the repository belongs to the
+`syc826826-emu` organization.
+
+| Pattern           | Owner team                     | Who to ask                     | Why                                                  |
+| ----------------- | ------------------------------ | ------------------------------ | ---------------------------------------------------- |
+| `*` (default)     | `@syc826826-emu/team-platform` | the maintainer account         | Everything not claimed by a more specific rule below |
+| `/src/domain/`    | `@syc826826-emu/team-core`     | the maintainer or the teammate | Core money logic: pricing, discounts, tax            |
+| `/docs/runbooks/` | `@syc826826-emu/team-platform` | the maintainer account         | Operational documentation                            |
+| `/labs/`          | `@syc826826-emu/team-web`      | the teammate                   | The training overlay                                 |
+| `/scripts/`       | `@syc826826-emu/team-web`      | the teammate                   | The training overlay                                 |
+
+**Last match wins.** The patterns are evaluated top to bottom and the last one
+that matches a changed path supplies its owners. The default `*` rule claims
+every path for `team-platform`, then `/src/domain/` overrides it for core money
+logic. Proof: a pull request that touches both `src/domain/pricing.ts` and
+`docs/runbooks/code-ownership.md` auto-requests `team-core` (for the pricing
+change) as well as `team-platform` (for the runbook). If the ordering were the
+other way round, the pricing change would resolve only to `team-platform`.
+
+## How ownership is enforced
+
+1. **Automatic review requests.** When a pull request changes a path with a
+   code owner, GitHub adds the owning team to the Reviewers box. This is
+   available on the Free plan.
+2. **Classic branch protection — Require review from Code Owners.** Enabled on
+   `main` in `.github/rulesets/main-branch-protection.json` alongside the
+   `team-platform` push restriction. On a public repository this setting works
+   on the Free plan. The merge stays blocked until an owning team approves.
+3. **The ruleset variant is paid.** Setting
+   `pull_request.require_code_owner_review` in the `main-protection` ruleset is
+   rejected on this plan (`Upgrade to GitHub Team …`); rulesets on Free give
+   automatic review requests only.
+4. **The `codeowner-approval` CI job (required status check).** The native
+   setting checks _paths_, not _independence_. The job parses
+   `.github/CODEOWNERS`, lists the files the pull request touched through the
+   pull requests files API, resolves the last matching owner for each path,
+   and passes only when an approving review came from an owner of a touched
+   path who is **not the pull request's author**. It also runs on
+   `pull_request_review` so an approval turns the check green.
+5. **The `branch-name` CI job (required status check).** The head branch must
+   match `^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$`. The `hotfix` and
+   `lab` prefixes are part of the convention: the emergency path (Lab 09) and
+   the curriculum's own branches depend on them.
+
+## Why the "not the author" rule exists
+
+GitHub will not let an author approve their own pull request, but the native
+code-owner rule only asks whether the owning team's code has an approval on
+record — it does not require the approving person to be independent of the
+change being reviewed. A team member who is also the pull request's author is
+still inside the owning team, so the approval can come from the same person's
+team rather than from an independent reviewer. The `codeowner-approval` job
+makes that requirement explicit: the approving reviewer must own a touched
+path **and** must not be the pull request's author. That is the part the
+platform cannot express at any plan level, which is why teams build it in CI.
+
+## How to request an exception
+
+1. Open an issue describing what is blocked and why the normal review path
+   cannot clear it.
+2. A repository administrator adds the account to the `main-protection`
+   ruleset's `bypass_actors` list with `bypass_mode: "pull_request"` for the
+   shortest time that solves the problem. The bypass only lets that actor
+   merge a pull request without meeting the ruleset's requirements; it is
+   recorded in the audit trail.
+3. Merge with the bypass and say in the pull request that the bypass was used.
+4. Remove the actor from `bypass_actors` once the exception is over. If the
+   exception is a permanent ownership change, change `.github/CODEOWNERS`
+   instead through a normal pull request.
+
+<!-- produced-by: Lab 07 — ownership-codeowners -->
