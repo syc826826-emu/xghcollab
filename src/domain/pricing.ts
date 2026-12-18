@@ -11,6 +11,7 @@ export interface PriceBreakdown {
 
 export type PriceableLine = { quantity: number; unitPriceCents: number };
 
+/** Sums the line totals (quantity x unit price) in minor units. */
 export function priceSubtotal(lines: PriceableLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity * line.unitPriceCents, 0);
 }

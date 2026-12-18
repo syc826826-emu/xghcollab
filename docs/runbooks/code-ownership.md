@@ -44,13 +44,21 @@ request opened after the file is on `main`.
 
 1. **Automatic review requests.** When a pull request changes a path with a
    code owner, GitHub adds the owning team to the Reviewers box. This is
-   available on the Free plan.
+   available on the Free plan. Observed on a pull request touching
+   `src/domain/pricing.ts` and `docs/runbooks/code-ownership.md`: GitHub
+   auto-requested `team-core` (for the pricing change) and `team-platform`
+   (for the runbook).
 2. **Classic branch protection — Require review from Code Owners.** Enabled on
    `main` in `.github/rulesets/main-branch-protection.json` alongside the
    `team-platform` push restriction (`require_code_owner_reviews: true`,
    `required_approving_review_count: 1`). On this public repository the Free
    plan accepted the setting: `PUT .../branches/main/protection` succeeded.
-   The merge stays blocked until an owning team approves.
+   The merge stays blocked until an owning team approves: before the approval
+   the pull request reported `mergeStateStatus: BLOCKED` and
+   `reviewDecision: REVIEW_REQUIRED`; after a `team-core` member approved and
+   the checks passed it became `CLEAN` and `APPROVED`, even though the
+   `team-platform` request was still pending. One code owner's approval
+   satisfies the native rule — it does not need every owning team.
 3. **The ruleset flag.** The workbook says
    `pull_request.require_code_owner_review` is the paid variant. Putting
    `require_code_owner_review: true` into the `main-protection` ruleset was
@@ -75,7 +83,14 @@ request opened after the file is on `main`.
      review. A team that was requested (a `review_requested` timeline event)
      and is no longer pending therefore had a member review the pull request;
      combined with an approving review from someone other than the author,
-     the check passes.
+     the check passes. When the token's timeline view does not expose the
+     team requests, the script falls back to "owner teams that are no longer
+     pending" (the `CODEOWNERS` auto-request covers every owner team).
+   - `pull_request_review` is part of the workflow's `concurrency` group
+     (`ci-${{ github.ref }}-${{ github.event_name }}`). With the old shared
+     group, a review submitted while the push-triggered run was still going
+     cancelled that run; its matrix leg was cancelled, the `verify` gate
+     failed, and the pull request stayed blocked.
 5. **The `branch-name` CI job (required status check).** The head branch must
    match `^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$`. The `hotfix` and
    `lab` prefixes are part of the convention: the emergency path (Lab 09) and
