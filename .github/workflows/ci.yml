@@ -159,7 +159,9 @@ jobs:
   # GitHub's native "Require review from Code Owners" setting is about paths,
   # not independence. This job parses .github/CODEOWNERS, works out who owns
   # the paths the pull request touched, and fails unless an approving review
-  # came from an owner who is not the pull request author.
+  # came from an owner who is not the pull request author. Team ownership is
+  # read from GitHub's own team review-request state: the workflow token
+  # cannot call the organization teams API (see the script).
   codeowner-approval:
     name: codeowner-approval
     if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
@@ -176,7 +178,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: python3 .github/scripts/codeowner_approval.py "$PR_NUMBER" "$PR_AUTHOR"
+          REVIEW_USER: ${{ github.event.review.user.login }}
+        run: python3 .github/scripts/codeowner_approval.py "$PR_NUMBER" "$PR_AUTHOR" --review-user "$REVIEW_USER"
 
   # Enforce the branch naming convention. `hotfix` and `lab` are not optional:
   # Lab 09 opens hotfix/... branches and the kit opens lab/NN-slug branches.

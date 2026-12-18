@@ -47,19 +47,35 @@ request opened after the file is on `main`.
    available on the Free plan.
 2. **Classic branch protection — Require review from Code Owners.** Enabled on
    `main` in `.github/rulesets/main-branch-protection.json` alongside the
-   `team-platform` push restriction. On a public repository this setting works
-   on the Free plan. The merge stays blocked until an owning team approves.
-3. **The ruleset variant is paid.** Setting
-   `pull_request.require_code_owner_review` in the `main-protection` ruleset is
-   rejected on this plan (`Upgrade to GitHub Team …`); rulesets on Free give
-   automatic review requests only.
+   `team-platform` push restriction (`require_code_owner_reviews: true`,
+   `required_approving_review_count: 1`). On this public repository the Free
+   plan accepted the setting: `PUT .../branches/main/protection` succeeded.
+   The merge stays blocked until an owning team approves.
+3. **The ruleset flag.** The workbook says
+   `pull_request.require_code_owner_review` is the paid variant. Putting
+   `require_code_owner_review: true` into the `main-protection` ruleset was
+   **accepted** here (Free plan, public org repository), so the ruleset
+   carries the flag too (`.github/rulesets/main.json`). The classic setting
+   and the ruleset now agree.
 4. **The `codeowner-approval` CI job (required status check).** The native
    setting checks _paths_, not _independence_. The job parses
    `.github/CODEOWNERS`, lists the files the pull request touched through the
    pull requests files API, resolves the last matching owner for each path,
    and passes only when an approving review came from an owner of a touched
    path who is **not the pull request's author**. It also runs on
-   `pull_request_review` so an approval turns the check green.
+   `pull_request_review` so an approval turns the check green. Two findings
+   from building it:
+   - The workflow `GITHUB_TOKEN` cannot read organization team membership:
+     `GET /orgs/{org}/teams/{team}/memberships/{user}` answers 404 for
+     everyone (GitHub hides organization resources from the integration
+     token), so the job cannot ask "is this reviewer in `team-core`?" directly.
+   - Instead it uses GitHub's team review-request state. `CODEOWNERS` makes
+     GitHub request the owning team, and the request disappears from
+     `pulls/<n>/requested_reviewers` when a member of that team submits a
+     review. A team that was requested (a `review_requested` timeline event)
+     and is no longer pending therefore had a member review the pull request;
+     combined with an approving review from someone other than the author,
+     the check passes.
 5. **The `branch-name` CI job (required status check).** The head branch must
    match `^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$`. The `hotfix` and
    `lab` prefixes are part of the convention: the emergency path (Lab 09) and
