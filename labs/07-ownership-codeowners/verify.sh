@@ -18,9 +18,10 @@ else
 fi
 
 # 2. A PR touching src/domain/ requested a team-core reviewer
+# `tr -d '\r'` because Windows jq emits CRLF, and a trailing \r breaks API URLs.
 found=0
-for pr in $(api "repos/${REPO_SLUG}/pulls?state=all&per_page=50" | jq -r '.[].number'); do
-  files="$(api "repos/${REPO_SLUG}/pulls/${pr}/files" | jq -r '.[].filename')"
+for pr in $(api "repos/${REPO_SLUG}/pulls?state=all&per_page=50" | jq -r '.[].number' | tr -d '\r'); do
+  files="$(api "repos/${REPO_SLUG}/pulls/${pr}/files" | jq -r '.[].filename' | tr -d '\r')"
   case "$files" in
     *src/domain/*)
       teams="$(api "repos/${REPO_SLUG}/pulls/${pr}/requested_reviewers" --jq '.teams[]?.slug' 2>/dev/null)"
