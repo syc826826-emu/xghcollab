@@ -8,8 +8,9 @@ source "${SCRIPT_DIR}/../../scripts/env.sh" || exit 1
 api() { gh api "$@" 2>/dev/null; }
 
 # 1. A merged PR came from a hotfix branch
+# `tr -d '\r'` because Windows jq emits CRLF, and a trailing \r breaks API URLs.
 hotfix_pr=""
-for pr in $(api "repos/${REPO_SLUG}/pulls?state=closed&per_page=100" | jq -r '.[] | select(.merged_at != null) | .number'); do
+for pr in $(api "repos/${REPO_SLUG}/pulls?state=closed&per_page=100" | jq -r '.[] | select(.merged_at != null) | .number' | tr -d '\r'); do
   head="$(api "repos/${REPO_SLUG}/pulls/${pr}" --jq '.head.ref')"
   case "$head" in
     hotfix/*) hotfix_pr="$pr"; break ;;
@@ -23,7 +24,7 @@ else
 fi
 
 # 2. A release exists that was tagged from a non-main branch
-release_target="$(api "repos/${REPO_SLUG}/releases" | jq -r '.[] | select(.target_commitish | startswith("hotfix/")) | .tag_name' | head -1)"
+release_target="$(api "repos/${REPO_SLUG}/releases" | jq -r '.[] | select(.target_commitish | startswith("hotfix/")) | .tag_name' | tr -d '\r' | head -1)"
 if [ -n "$release_target" ]; then
   ok "a release was tagged from a hotfix branch (${release_target})"
 else

@@ -54,17 +54,19 @@ record plus the ruleset configuration is the evidence.
 2. Push the branch and open a pull request into `main`.
 3. A repository administrator adds the authorising actor to the ruleset's
    `bypass_actors` with `bypass_mode: "pull_request"` (see
-   `scripts/apply-rulesets.sh` / the ruleset API). Remember that the classic
-   branch protection rules still apply to a normal user merge.
+   `scripts/apply-rulesets.sh` / the ruleset API). The ruleset bypass does not
+   override classic branch protection: if classic protection still requires a
+   code owner review, a non-admin bypass actor is rejected by the merge API
+   until that requirement is met (see the observation below).
 4. The bypass actor merges the pull request through the merge API and records
    the bypass in the pull request.
 5. Remove the temporary actor from `bypass_actors` once the incident is over.
 
 ### Path B — ship from the hotfix branch without merging
 
-1. Cut the release **before** merging the pull request — once the pull
-   request merges, GitHub's head-branch auto-delete removes
-   `hotfix/<issue>-<slug>` and there is nothing left to tag:
+1. Cut the release **before** merging the pull request — with head-branch
+   auto-delete enabled, merging removes `hotfix/<issue>-<slug>` and there is
+   nothing left to tag:
 
    ```bash
    git switch hotfix/<issue>-<slug>
@@ -103,5 +105,35 @@ queued hotfix still needs its approvals, its checks and a mergeable `main`.
 The emergency escape hatch remains a recorded bypass (or shipping from the
 hotfix branch). The merge queue API exists in the CLI, but the plan is the
 gate: what matters is having a written, auditable emergency procedure.
+
+## What we observed while running the drill
+
+- **The hotfix branch gets no exception on `main`.** A pull request from
+  `hotfix/43-region-case` into `main` was auto-requested from `team-core` and
+  `team-platform` and sat at `mergeStateStatus: BLOCKED`,
+  `reviewDecision: REVIEW_REQUIRED` — `hotfix-track` (`non_fast_forward` on
+  `hotfix/**`) never relaxed `main-protection`.
+- **The release is cut before the merge.** `gh release create v0.1.1 --target
+hotfix/43-region-case --generate-notes` recorded `target_commitish:
+hotfix/43-region-case`; the tag `v0.1.1` pointed at the hotfix branch head.
+  The branch was still present after the API merge in this repository, but do
+  not rely on head-branch auto-delete being disabled.
+- **Ruleset bypass vs classic protection.** Merging as `Merlin-Song` through
+  the merge API without an approving review first failed with
+  `405 Repository rule violations found — Waiting on code owner review from
+syc826826-emu/team-core and/or syc826826-emu/team-platform`. The blocker was
+  the classic branch protection's `required_pull_request_reviews` added in
+  Lab 07; the ruleset's `bypass_actors` list only bypasses the ruleset. The
+  classic review requirement was temporarily removed, the merge retried as
+  `Merlin-Song`, and the classic protection restored immediately. The merge
+  landed as `fa4ade8` with `merged_by: Merlin-Song` and **zero approving
+  reviews** — the recorded bypass candidate the audit trail reports.
+- **Reconcile.** The hotfix commit was cherry-picked onto the sprint branch
+  (`lab/09-sprint-demo`) rather than merging `main` into an in-flight sprint
+  branch; open the reconcile pull request `main → sprint` once the sprint work
+  is complete.
+- **Deployment.** Merging the hotfix triggered `release.yml`: staging deployed
+  automatically and production waited in `waiting` until the required reviewer
+  approved it.
 
 <!-- produced-by: Lab 09 — hotfix-path -->
