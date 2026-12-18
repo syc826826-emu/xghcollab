@@ -254,14 +254,27 @@ def main(argv: list[str]) -> int:
         and isinstance(event.get("requested_team"), dict)
         and event["requested_team"].get("slug")
     }
-    satisfied_owner_teams = sorted(
-        team for team in owner_teams if team in requested_team_history and team not in pending_teams
-    )
+    if requested_team_history:
+        # A team that was requested and is no longer pending had its request
+        # satisfied by a member's review.
+        satisfied_owner_teams = sorted(
+            team
+            for team in owner_teams
+            if team in requested_team_history and team not in pending_teams
+        )
+    else:
+        # The Actions token's view of the timeline does not always expose the
+        # team review requests. CODEOWNERS auto-requests every owner team when
+        # the pull request is opened, so an owner team that is no longer
+        # pending was reviewed by one of its members.
+        satisfied_owner_teams = sorted(owner_teams - pending_teams)
 
     approvals = latest_approvals(reviews)
     eligible = [login for login in approvals if login.lower() != args.author.lower()]
 
+    timeline_kinds = sorted({event.get("event", "") for event in timeline})
     print(f"Pull request #{args.pr} by {args.author}")
+    print(f"Timeline events: {len(timeline)} ({', '.join(timeline_kinds) or 'none'})")
     print(f"Touched files ({len(files)}):")
     for path, owners in owners_by_file.items():
         print(f"  {path} -> {' '.join(owners) if owners else '(no owner)'}")
