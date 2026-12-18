@@ -7,7 +7,7 @@ const TAX_RATES_BPS: Record<string, number> = {
 };
 
 export function taxRateBps(region: string): number {
-  const rate = TAX_RATES_BPS[region];
+  const rate = TAX_RATES_BPS[region.toUpperCase()];
   if (rate === undefined) {
     throw new Error(`unknown region: ${region}`);
   }
