@@ -305,8 +305,12 @@ def main(argv: list[str]) -> int:
         return 0
 
     if not eligible:
-        reason = "no approving review from anyone other than the author"
-    elif satisfied_owner_teams:
+        # Nothing to object to yet: no non-author approval is in effect, and
+        # GitHub's required-review rule keeps the merge blocked by itself.
+        print("WAIT: no approving review from a non-author is in effect; the review requirement blocks merge.")
+        return 0
+
+    if satisfied_owner_teams:
         reason = "no approving reviewer could be attributed to the satisfied team request"
     else:
         reason = (
