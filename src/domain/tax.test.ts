@@ -7,6 +7,11 @@ describe('tax', () => {
     expect(taxRateBps('GB')).toBe(2000);
   });
 
+  it('accepts region codes in any case', () => {
+    expect(taxRateBps('us-ca')).toBe(725);
+    expect(taxCents(10_000, 'gb')).toBe(2_000);
+  });
+
   it('rejects an unknown region', () => {
     expect(() => taxRateBps('MARS')).toThrow('unknown region: MARS');
   });
