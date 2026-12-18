@@ -1,6 +1,7 @@
 import { discountCents } from './discount.js';
 import { taxCents } from './tax.js';
 
+/** Amounts in minor units (cents) for one priced order. */
 export interface PriceBreakdown {
   subtotalCents: number;
   discountCents: number;
