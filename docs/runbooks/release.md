@@ -39,6 +39,11 @@ gh api --method POST "repos/$REPO_SLUG/environments/production/deployment-branch
   -f name=main -f type=branch
 ```
 
+`staging.json` is `{}` on purpose: the environments API rejects
+`prevent_self_review` unless the environment has at least one required reviewer
+(`422 Required reviewers must have at least one reviewer to set
+prevent_self_review`), and staging needs no reviewer at all.
+
 | Environment  | Protection                                                                    | Who                                                      |
 | ------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `staging`    | none — deploys on every push to `main`                                        | automatic                                                |
