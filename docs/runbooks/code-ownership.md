@@ -15,8 +15,17 @@ organization literally — a committed file cannot read a shell variable — and
 | `*` (default)     | `@syc826826-emu/team-platform` | the maintainer account         | Everything not claimed by a more specific rule below |
 | `/src/domain/`    | `@syc826826-emu/team-core`     | the maintainer or the teammate | Core money logic: pricing, discounts, tax            |
 | `/docs/runbooks/` | `@syc826826-emu/team-platform` | the maintainer account         | Operational documentation                            |
-| `/labs/`          | `@syc826826-emu/team-web`      | the teammate                   | The training overlay                                 |
-| `/scripts/`       | `@syc826826-emu/team-web`      | the teammate                   | The training overlay                                 |
+| `/labs/`          | `@syc826826-emu/team-platform` | the maintainer account         | The training overlay (see the note below)            |
+| `/scripts/`       | `@syc826826-emu/team-platform` | the maintainer account         | The training overlay (see the note below)            |
+
+**Why not `team-web`?** The workbook's template names
+`@syc826826-emu/team-web` for `/labs/` and `/scripts/`. GitHub only accepts a
+team in `CODEOWNERS` when that team has **write access to the repository**;
+`team-web` is only on `web-app` (triage), so GitHub reported
+`Unknown owner` for both lines in `GET /repos/.../codeowners/errors`. With an
+error in the file GitHub auto-requested nobody at all. Until `team-web` is
+granted write access here, the training-overlay paths stay with
+`team-platform`.
 
 **Last match wins.** The patterns are evaluated top to bottom and the last one
 that matches a changed path supplies its owners. The default `*` rule claims
@@ -25,6 +34,11 @@ logic. Proof: a pull request that touches both `src/domain/pricing.ts` and
 `docs/runbooks/code-ownership.md` auto-requests `team-core` (for the pricing
 change) as well as `team-platform` (for the runbook). If the ordering were the
 other way round, the pricing change would resolve only to `team-platform`.
+
+The file is read from the **base branch**. A pull request that adds
+`CODEOWNERS` for the first time therefore does not get automatic review
+requests from the file it is adding — the requests start with the next pull
+request opened after the file is on `main`.
 
 ## How ownership is enforced
 
