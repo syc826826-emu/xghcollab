@@ -2,6 +2,10 @@ name: CI
 
 on:
   pull_request:
+  # A review submission does not fire `pull_request`, so without this the
+  # codeowner-approval job would stay red after an approval until someone
+  # re-ran CI by hand.
+  pull_request_review:
   push:
     branches: [main]
 
@@ -9,7 +13,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # The event name is part of the group: a review submitted while the push run
+  # is still going must not cancel that run (a cancelled matrix leg makes the
+  # `verify` gate fail on the head commit and keeps the PR blocked).
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -151,3 +158,46 @@ jobs:
           else
             pnpm exec commitlint --last --verbose
           fi
+
+  # GitHub's native "Require review from Code Owners" setting is about paths,
+  # not independence. This job parses .github/CODEOWNERS, works out who owns
+  # the paths the pull request touched, and fails unless an approving review
+  # came from an owner who is not the pull request author. Team ownership is
+  # read from GitHub's own team review-request state: the workflow token
+  # cannot call the organization teams API (see the script).
+  codeowner-approval:
+    name: codeowner-approval
+    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Require an approving review from a code owner who is not the author
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          REVIEW_USER: ${{ github.event.review.user.login }}
+        run: python3 .github/scripts/codeowner_approval.py "$PR_NUMBER" "$PR_AUTHOR" --review-user "$REVIEW_USER"
+
+  # Enforce the branch naming convention. `hotfix` and `lab` are not optional:
+  # Lab 09 opens hotfix/... branches and the kit opens lab/NN-slug branches.
+  branch-name:
+    name: branch-name
+    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the head branch matches the naming convention
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          pattern='^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$'
+          if [[ ! "$HEAD_REF" =~ $pattern ]]; then
+            echo "::error::Head branch '${HEAD_REF}' does not match ${pattern}" >&2
+            exit 1
+          fi
+          echo "Head branch '${HEAD_REF}' matches ${pattern}"
