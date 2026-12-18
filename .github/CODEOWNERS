@@ -7,6 +7,9 @@
 # Operational documentation.
 /docs/runbooks/                 @syc826826-emu/team-platform
 
-# The training overlay.
-/labs/                          @syc826826-emu/team-web
-/scripts/                       @syc826826-emu/team-web
+# The training overlay. The kit's template names @syc826826-emu/team-web here,
+# but team-web has no write access to this repository, so GitHub reports that
+# team as an "Unknown owner" and does not auto-request anyone at all. Until
+# team-web is granted write access, the paths stay with team-platform.
+/labs/                          @syc826826-emu/team-platform
+/scripts/                       @syc826826-emu/team-platform
