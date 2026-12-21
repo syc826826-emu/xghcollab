@@ -21,7 +21,17 @@ jobs:
         with:
           script: |
             const title = context.payload.pull_request.title;
-            const ok = /^\[Lab \d{2}\] .+/.test(title);
-            if (!ok) {
-              core.setFailed(`PR title must look like "[Lab 03] ...", got: ${title}`);
+            const author = context.payload.pull_request.user.login;
+            const labTitle = /^\[Lab \d{2}\] .+/.test(title);
+            // Dependabot opens its pull requests with a conventional-commit
+            // title such as "chore(deps-dev): bump minimist from 1.2.5 to
+            // 1.2.6". Accept that shape from the bot only; a human pull
+            // request must still follow the lab convention.
+            const dependabotTitle =
+              author === 'dependabot[bot]' &&
+              /^(chore|build|ci)\(deps(?:-dev)?\): (bump|update) .+/.test(title);
+            if (!labTitle && !dependabotTitle) {
+              core.setFailed(
+                `PR title must look like "[Lab 03] ..." (Dependabot may use "chore(deps): bump ..."), got: ${title}`,
+              );
             }

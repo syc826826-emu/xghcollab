@@ -201,8 +201,16 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           pattern='^(feat|fix|docs|chore|hotfix|lab)/[a-z0-9-]+$'
-          if [[ ! "$HEAD_REF" =~ $pattern ]]; then
-            echo "::error::Head branch '${HEAD_REF}' does not match ${pattern}" >&2
+          # Dependabot cannot rename its branches: they are always
+          # dependabot/<ecosystem>/<package>-<version>, e.g.
+          # dependabot/npm_and_yarn/minimist-1.2.6 or
+          # dependabot/github_actions/actions/checkout-4. Allow that shape too.
+          dependabot_pattern='^dependabot/[a-z0-9_-]+/[a-z0-9._/-]+$'
+          if [[ "$HEAD_REF" =~ $pattern ]]; then
+            echo "Head branch '${HEAD_REF}' matches ${pattern}"
+          elif [[ "$HEAD_REF" =~ $dependabot_pattern ]]; then
+            echo "Head branch '${HEAD_REF}' is a Dependabot branch (${dependabot_pattern})"
+          else
+            echo "::error::Head branch '${HEAD_REF}' does not match ${pattern} or ${dependabot_pattern}" >&2
             exit 1
           fi
-          echo "Head branch '${HEAD_REF}' matches ${pattern}"
