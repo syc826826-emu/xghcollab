@@ -79,3 +79,37 @@ describe('exportOrderCsv', () => {
     }
   });
 });
+
+describe('CSV injection protection', () => {
+  it('neutralises a formula in customer_id', () => {
+    const csv = exportOrderCsv([order("=cmd|'/c calc'!A1")]);
+    expect(csv).toContain("o-1,'=cmd|'/c calc'!A1,US-CA");
+  });
+
+  it('quotes a customer_id that contains a comma', () => {
+    const csv = exportOrderCsv([order('Acme, Inc.')]);
+    expect(csv).toContain('o-1,"Acme, Inc.",US-CA');
+  });
+
+  it('quotes a customer_id that contains double quotes', () => {
+    const csv = exportOrderCsv([order('Acme "Quoted", Inc.')]);
+    expect(csv).toContain('o-1,"Acme ""Quoted"", Inc.",US-CA');
+  });
+
+  it('quotes a customer_id that contains a newline', () => {
+    const csv = exportOrderCsv([order('Acme\nLtd')]);
+    expect(csv).toContain('o-1,"Acme\nLtd",US-CA');
+  });
+
+  it('neutralises then quotes a formula that also contains a comma', () => {
+    const csv = exportOrderCsv([order('=HYPERLINK("http://example.test","click")')]);
+    expect(csv).toContain('o-1,"\'=HYPERLINK(""http://example.test"",""click"")",US-CA');
+  });
+
+  it('neutralises every risky leading character', () => {
+    for (const prefix of ['+', '-', '@']) {
+      const csv = exportOrderCsv([order(`${prefix}1+1`)]);
+      expect(csv).toContain(`o-1,'${prefix}1+1,US-CA`);
+    }
+  });
+});
