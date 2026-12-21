@@ -67,11 +67,28 @@ SINCE_ISO="$(jq -nr --argjson days "$SINCE_DAYS" '(now - ($days * 86400)) | floo
 FAILED_SECTIONS=0
 FAILED_NAMES=""
 
+# gh_retry <gh arguments...> — run a gh command, retrying a transient failure
+# (a dropped connection, a 5xx) a few times before giving up. The audit is
+# only useful if a flaky network cannot turn into a missing section or a
+# spurious failure.
+gh_retry() {
+  local attempt=1 out=""
+  while [ "$attempt" -le 3 ]; do
+    if out="$(gh "$@" 2>/dev/null)"; then
+      printf '%s' "$out"
+      return 0
+    fi
+    attempt=$((attempt + 1))
+    sleep 1
+  done
+  return 1
+}
+
 # api_pages <endpoint> — every page of a REST endpoint, wrapped in an outer
 # JSON array. gh api --paginate --slurp is what makes one jq pass see all of
 # the pages instead of only the first hundred.
 api_pages() {
-  gh api --paginate --slurp "$1" 2>/dev/null
+  gh_retry api --paginate --slurp "$1"
 }
 
 # fetch <name> <endpoint> <variable> <jq-filter> [jq arguments...]
@@ -101,7 +118,7 @@ fetch() {
 }
 
 # The default branch is read once, from the API, and reused below.
-if ! DEFAULT_BRANCH="$(gh api "repos/${REPO_SLUG}" --jq .default_branch 2>/dev/null | tr -d '\r')" || [ -z "$DEFAULT_BRANCH" ]; then
+if ! DEFAULT_BRANCH="$(gh_retry api "repos/${REPO_SLUG}" --jq .default_branch | tr -d '\r')" || [ -z "$DEFAULT_BRANCH" ]; then
   printf 'audit-trail.sh: could not read the default branch of %s\n' "$REPO_SLUG" >&2
   exit 1
 fi
@@ -118,7 +135,7 @@ fetch "merged pull requests" \
 # is the "who did it" of the bypass question.
 for pr in $(printf '%s' "$merged_prs" | jq -r '.[].number' | tr -d '\r'); do
   merged_by='-'
-  if detail="$(gh api "repos/${REPO_SLUG}/pulls/${pr}" 2>/dev/null)"; then
+  if detail="$(gh_retry api "repos/${REPO_SLUG}/pulls/${pr}")"; then
     merged_by="$(printf '%s' "$detail" | jq -r '.merged_by.login // "-"' | tr -d '\r')"
   else
     printf 'audit-trail.sh: could not read pull request #%s\n' "$pr" >&2
@@ -196,7 +213,13 @@ release_runs="$(printf '%s' "$workflow_runs" | jq '[.[] | select(.path == ".gith
 environment_approvals='[]'
 for run_id in $(printf '%s' "$release_runs" | jq -r '.[].id' | tr -d '\r'); do
   run_approvals='[]'
-  if ! run_approvals="$(gh api "repos/${REPO_SLUG}/actions/runs/${run_id}/approvals" 2>/dev/null \
+  if ! raw_approvals="$(gh_retry api "repos/${REPO_SLUG}/actions/runs/${run_id}/approvals")"; then
+    printf 'audit-trail.sh: could not read approvals for workflow run %s\n' "$run_id" >&2
+    FAILED_SECTIONS=$((FAILED_SECTIONS + 1))
+    FAILED_NAMES="${FAILED_NAMES} approvals(${run_id})"
+    continue
+  fi
+  if ! run_approvals="$(printf '%s' "$raw_approvals" \
     | jq --argjson run "$run_id" --argjson runs "$release_runs" '
       ($runs[] | select(.id == $run)) as $r
       | [.[] | {
@@ -209,7 +232,7 @@ for run_id in $(printf '%s' "$release_runs" | jq -r '.[].id' | tr -d '\r'); do
           approver: .user.login,
           comment: (.comment // "")
         }]')"; then
-    printf 'audit-trail.sh: could not read approvals for workflow run %s\n' "$run_id" >&2
+    printf 'audit-trail.sh: could not parse approvals for workflow run %s\n' "$run_id" >&2
     FAILED_SECTIONS=$((FAILED_SECTIONS + 1))
     FAILED_NAMES="${FAILED_NAMES} approvals(${run_id})"
     continue
@@ -238,7 +261,7 @@ fetch "rulesets" \
   "repos/${REPO_SLUG}/rulesets?per_page=100" rulesets \
   '[.[][] | {id, name, target, enforcement}]'
 for rs in $(printf '%s' "$rulesets" | jq -r '.[].id' | tr -d '\r'); do
-  if ! rs_detail="$(gh api "repos/${REPO_SLUG}/rulesets/${rs}" 2>/dev/null)"; then
+  if ! rs_detail="$(gh_retry api "repos/${REPO_SLUG}/rulesets/${rs}")"; then
     printf 'audit-trail.sh: could not read ruleset %s\n' "$rs" >&2
     FAILED_SECTIONS=$((FAILED_SECTIONS + 1))
     FAILED_NAMES="${FAILED_NAMES} ruleset(${rs})"
