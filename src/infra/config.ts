@@ -1,5 +1,10 @@
 import type { LogLevel } from './logger.js';
 
+// Legacy billing API key — still referenced by the billing job. The value is a
+// secret and comes from the environment; see .env.example for the variable
+// name. Never hard-code it in the repository.
+export const LEGACY_API_KEY = process.env.LEGACY_API_KEY;
+
 export interface AppConfig {
   logLevel: LogLevel;
 }
