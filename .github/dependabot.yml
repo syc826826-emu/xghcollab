@@ -6,7 +6,18 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      # Routine dev-tooling bumps: batch every minor and patch update of
+      # development dependencies into a single weekly PR. Majors are
+      # deliberately left out of this group so each one gets its own PR and
+      # its own migration review.
       dev-dependencies:
+        applies-to: version-updates
         dependency-type: development
         patterns: ['*']
         update-types: ['minor', 'patch']
+      # Security fixes do not wait for the weekly schedule: Dependabot opens
+      # them as soon as an advisory lands. Group them into one PR per run so
+      # several advisories are one review, not several.
+      security-updates:
+        applies-to: security-updates
+        patterns: ['*']

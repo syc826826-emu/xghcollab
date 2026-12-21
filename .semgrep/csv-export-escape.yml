@@ -1,0 +1,15 @@
+# Custom Semgrep rule (Lab 11). CodeQL's default JavaScript/TypeScript query
+# pack does not flag CSV injection, so this rule catches the unsafe shape
+# deterministically: a row pushed as a join(',') of raw cells, without
+# csvCell() escaping.
+rules:
+  - id: csv-export-unescaped-cells
+    message: CSV rows joined without csvCell() leave cells unquoted and allow formula injection.
+    severity: ERROR
+    languages: [typescript, javascript]
+    paths:
+      include:
+        - 'src/application/**'
+    patterns:
+      - pattern: $ROWS.push([...].join(','))
+      - pattern-not: $ROWS.push([...].map(csvCell).join(','))
